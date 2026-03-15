@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>GiftWise</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#ffffff;--bg2:#f7f6f2;--bg3:#eeecea;
+  --tx:#18181a;--tx2:#6a6866;--tx3:#a09e9a;
+  --bd:rgba(0,0,0,0.11);--bd2:rgba(0,0,0,0.20);--bd3:rgba(0,0,0,0.35);
+  --r:9px;--rl:14px;
+  --veto-bg:#fdf0f0;--veto-tx:#8b2020;--veto-bd:#e8a0a055;
+}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#1a1a1c;--bg2:#242426;--bg3:#2c2c2e;
+  --tx:#e6e4de;--tx2:#9a9896;--tx3:#686664;
+  --bd:rgba(255,255,255,0.09);--bd2:rgba(255,255,255,0.17);--bd3:rgba(255,255,255,0.28);
+  --veto-bg:#2a1818;--veto-tx:#f09595;--veto-bd:#e8a0a033;
+}}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg3);min-height:100vh;display:flex;justify-content:center}
+.device{width:100%;max-width:430px;min-height:100vh;background:var(--bg)}
+.sbar{height:46px;background:var(--bg);display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:0.5px solid var(--bd);position:sticky;top:0;z-index:100}
+.st{font-size:15px;font-weight:700;color:var(--tx)}
+.si{font-size:11px;color:var(--tx3);font-weight:500}
+.inner{padding:16px 16px 100px}
+input,button,select{font-family:inherit}
+input,select{padding:9px 12px;border:0.5px solid var(--bd2);border-radius:var(--r);background:var(--bg);color:var(--tx);font-size:14px;outline:none;transition:border-color .15s;width:100%}
+input:focus,select:focus{border-color:var(--bd3)}
+input[type=date]{color-scheme:light dark}
+.screen{display:none;animation:fi .26s ease}
+.screen.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:11px;border-bottom:0.5px solid var(--bd)}
+.ttg{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--tx3)}
+.tst{font-size:11px;color:var(--tx3)}
+.tac{font-size:12px;color:var(--tx2);background:none;border:none;cursor:pointer;padding:0}
+.tac:hover{color:var(--tx)}
+.bghost{background:none;border:none;font-size:12px;color:var(--tx2);cursor:pointer;padding:0}
+.bghost:hover{color:var(--tx)}
+.pt{height:3px;background:var(--bg2);border-radius:2px;margin-bottom:20px;overflow:hidden}
+.pf{height:100%;border-radius:2px;transition:width .5s,background .5s}
+.stit{font-size:20px;font-weight:700;color:var(--tx);margin-bottom:5px;line-height:1.3}
+.ssub{font-size:14px;color:var(--tx2);line-height:1.6;margin-bottom:16px}
+.narr{font-size:13px;color:var(--tx2);line-height:1.65;padding:11px 14px;border-radius:var(--r);margin-bottom:14px;border-left:3px solid var(--bd2);background:var(--bg2);font-style:italic;transition:border-color .5s}
+.fld{margin-bottom:14px}
+.fld label{display:block;font-size:12px;font-weight:700;color:var(--tx2);margin-bottom:5px}
+.tc{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pg{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.pill{padding:6px 13px;font-size:12px;border:0.5px solid var(--bd2);border-radius:20px;cursor:pointer;background:var(--bg);color:var(--tx2);transition:all .12s;user-select:none}
+.pill:hover{background:var(--bg2)}
+.pill.sel{color:#fff;border-color:transparent}
+.mcard{padding:11px 14px;border:0.5px solid var(--bd);border-radius:var(--rl);cursor:pointer;margin-bottom:7px;transition:all .15s;background:var(--bg)}
+.mcard:hover{background:var(--bg2)}
+.mcard.sel{border-color:var(--bd3);background:var(--bg2)}
+.mc1{font-size:14px;font-weight:700;color:var(--tx);margin-bottom:2px}
+.mc2{font-size:12px;color:var(--tx2)}
+.uspl{border-radius:var(--rl);padding:18px;margin-bottom:14px;border:0.5px solid var(--bd)}
+.utg{font-size:10px;letter-spacing:.1em;font-weight:700;margin-bottom:5px;opacity:.7}
+.unm{font-size:19px;font-weight:700;margin-bottom:5px}
+.uq{font-size:13px;line-height:1.6;font-style:italic;opacity:.85}
+.fbox{border:0.5px solid var(--bd);border-radius:var(--rl);padding:12px 14px;background:var(--bg2);margin-bottom:12px}
+.ftg{font-size:10px;letter-spacing:.08em;color:var(--tx3);margin-bottom:6px;font-weight:700}
+.fln{font-size:13px;color:var(--tx2);line-height:1.85}
+.fln strong{font-weight:700;color:var(--tx)}
+.pbdg{font-size:11px;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:6px}
+.ptbs{display:flex;gap:5px;margin-bottom:12px}
+.ptb{flex:1;padding:7px 4px;font-size:12px;font-weight:600;border:0.5px solid var(--bd);border-radius:var(--r);background:var(--bg);color:var(--tx3);text-align:center;cursor:pointer;transition:all .15s}
+.ptb.active{color:var(--tx);border-color:var(--bd3);background:var(--bg2)}
+.tbdg{font-size:10px;margin-left:3px;padding:1px 5px;border-radius:10px;background:var(--bg2);color:var(--tx2);transition:background .3s}
+.cb{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.clbl{font-size:12px;color:var(--tx2)}
+.cdts{display:flex;gap:3px}
+.cdot{width:6px;height:6px;border-radius:50%;background:var(--bg2);border:0.5px solid var(--bd);transition:background .2s}
+.cst{display:flex;flex-direction:column;gap:6px;min-height:210px}
+.cc{padding:10px 13px;border:0.5px solid var(--bd);border-radius:var(--r);cursor:pointer;display:flex;align-items:center;gap:10px;background:var(--bg);transition:background .1s;-webkit-tap-highlight-color:transparent}
+.cc:hover,.cc:active{background:var(--bg2)}
+.cc.lv{animation:so .18s ease forwards}
+@keyframes so{to{opacity:0;transform:translateX(22px)}}
+.cc.en{animation:si .2s ease forwards}
+@keyframes si{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:translateX(0)}}
+.cic{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;border:0.5px solid var(--bd);background:var(--bg2);color:var(--tx3)}
+.ctx{font-size:14px;font-weight:500;color:var(--tx);line-height:1.3}
+.cc.veto .cic{border-color:#e8a0a088;color:#c0392b;background:#fdf0f0}
+.cc.veto:hover,.cc.veto:active{background:#fff5f5}
+
+/* PROFILE RESULT */
+.prof-vector{margin-bottom:14px}
+.pv-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.pv-lbl{font-size:12px;color:var(--tx2);width:110px;flex-shrink:0}
+.pv-bar-wrap{flex:1;height:8px;border-radius:4px;background:var(--bg2);overflow:hidden;position:relative}
+.pv-bar{height:100%;border-radius:4px;transition:width .8s ease}
+.pv-pct{font-size:11px;color:var(--tx2);width:32px;text-align:right;flex-shrink:0;font-weight:600}
+.pv-veto{font-size:10px;color:var(--veto-tx);margin-left:2px}
+
+.idx-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.idx-card{border:0.5px solid var(--bd);border-radius:var(--r);padding:10px 12px;background:var(--bg)}
+.idx-lbl{font-size:10px;letter-spacing:.06em;font-weight:700;color:var(--tx3);margin-bottom:4px}
+.idx-val{font-size:20px;font-weight:700;color:var(--tx)}
+.idx-desc{font-size:11px;color:var(--tx2);margin-top:2px}
+
+.vbox{background:var(--veto-bg);border:0.5px solid var(--veto-bd);border-radius:var(--r);padding:9px 13px;margin-bottom:12px}
+.vlbl{font-size:10px;color:var(--veto-tx);font-weight:700;letter-spacing:.05em;margin-bottom:2px}
+.vtxt{font-size:13px;color:var(--veto-tx);line-height:1.5}
+
+.bbar{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:0.5px solid var(--bd)}
+.hint{font-size:12px;color:var(--tx3)}
+.btn{padding:9px 18px;font-size:13px;font-weight:600;border:0.5px solid var(--bd2);border-radius:var(--r);background:var(--bg);color:var(--tx);cursor:pointer;transition:all .12s}
+.btn:hover{background:var(--bg2)}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.bfull{width:100%;padding:13px;font-size:14px;font-weight:600;border:0.5px solid var(--bd2);border-radius:var(--rl);background:var(--bg);color:var(--tx);cursor:pointer;margin-top:8px;transition:all .12s}
+.bfull:hover{background:var(--bg2)}
+.bdark{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.bdark:hover{opacity:.88}
+.bacc{border-color:transparent;color:#fff}
+.to{padding:12px 15px;border:0.5px solid var(--bd);border-radius:var(--rl);cursor:pointer;margin-bottom:7px;background:var(--bg);transition:all .15s}
+.to:hover{background:var(--bg2)}
+.to.sel{border-color:var(--bd3);background:var(--bg2)}
+.tov{font-size:15px;font-weight:700;color:var(--tx)}
+.tod{font-size:12px;color:var(--tx2);margin-top:2px}
+
+/* CALENDAR */
+.cal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cal-mn{font-size:17px;font-weight:700;color:var(--tx)}
+.cal-nb{display:flex;gap:6px}
+.cal-nb button{padding:5px 12px;font-size:13px;border:0.5px solid var(--bd2);border-radius:var(--r);background:var(--bg);color:var(--tx2);cursor:pointer}
+.cal-nb button:hover{background:var(--bg2)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:16px}
+.cal-dlbl{font-size:11px;font-weight:700;color:var(--tx3);text-align:center;padding:4px 0}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;font-size:12px;color:var(--tx2);position:relative;cursor:default}
+.cal-day.today{background:var(--bg2);font-weight:700;color:var(--tx)}
+.cal-day.hev{cursor:pointer}
+.cal-day.hev .cal-num{font-weight:700;color:var(--tx)}
+.cal-dot{width:4px;height:4px;border-radius:50%;position:absolute;bottom:2px}
+.cal-ev{display:flex;align-items:center;gap:10px;padding:10px 13px;border:0.5px solid var(--bd);border-radius:var(--r);background:var(--bg);cursor:pointer;transition:background .12s;margin-bottom:6px}
+.cal-ev:hover{background:var(--bg2)}
+.cal-ev-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.cal-ev-inf{flex:1}
+.cal-ev-nm{font-size:13px;font-weight:600;color:var(--tx)}
+.cal-ev-dt{font-size:11px;color:var(--tx3);margin-top:1px}
+.cev-days{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;flex-shrink:0}
+.cev-soon{background:#fff8e7;color:#7a5500}
+.cev-close{background:#fdf0f0;color:#8b2020}
+.cev-ok{background:var(--bg2);color:var(--tx3)}
+
+/* GIFT CARDS */
+.gcard{border:0.5px solid var(--bd);border-radius:var(--rl);overflow:hidden;background:var(--bg);margin-bottom:16px}
+.gimg{position:relative;width:100%;aspect-ratio:4/3;background:var(--bg2);overflow:hidden}
+.gimg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s}
+.gimg img.ok{opacity:1}
+.gskel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;background:var(--bg2);transition:opacity .4s}
+.gsk-ring{width:28px;height:28px;border-radius:50%;border:3px solid var(--bd);border-top-color:var(--tx3);animation:sp .9s linear infinite}
+.gsk-txt{font-size:11px;color:var(--tx3)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.gbody{padding:14px 16px}
+.grk{font-size:10px;letter-spacing:.07em;color:var(--tx3);margin-bottom:4px;font-weight:700}
+.gnm{font-size:17px;font-weight:700;color:var(--tx);margin-bottom:5px;line-height:1.3}
+.gwhy{font-size:13px;color:var(--tx2);line-height:1.55;margin-bottom:8px}
+.gmatch{font-size:11px;color:var(--tx3);margin-bottom:10px;padding:5px 10px;background:var(--bg2);border-radius:var(--r);line-height:1.5}
+.gprc{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--tx2);padding:4px 11px;border:0.5px solid var(--bd2);border-radius:20px;margin-bottom:12px;font-weight:600}
+.glinks{display:flex;flex-direction:column;gap:6px}
+.glink{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;border-radius:var(--r);text-decoration:none;font-size:13px;font-weight:600;transition:opacity .15s}
+.glink:hover{opacity:.82}
+.glink-lbl{display:flex;align-items:center;gap:7px}
+.glink-arr{font-size:11px;opacity:.6}
+.gl-ml{background:#ffe900;color:#4a3800}
+.gl-amz{background:#ff9900;color:#1a0a00}
+.gl-gs{background:#4285f4;color:#fff}
+.gl-temu{background:#e8193c;color:#fff}
+.gl-goog{background:var(--bg2);color:var(--tx);border:0.5px solid var(--bd2)}
+
+.lgif{text-align:center;padding:44px 20px}
+.lgt{font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px}
+.lgs{font-size:13px;color:var(--tx2);margin-bottom:16px}
+.lgp{height:4px;background:var(--bg2);border-radius:2px;overflow:hidden;width:200px;margin:0 auto}
+.lgf{height:100%;border-radius:2px;background:var(--tx3);animation:lga 3s ease-in-out infinite}
+@keyframes lga{0%{width:8%}60%{width:88%}100%{width:95%}}
+
+.pitem{display:flex;align-items:center;gap:10px;padding:12px 13px;border:0.5px solid var(--bd);border-radius:var(--r);background:var(--bg);cursor:pointer;margin-bottom:7px;transition:background .12s}
+.pitem:hover{background:var(--bg2)}
+.avt{border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;flex-shrink:0}
+.slbl{font-size:11px;letter-spacing:.07em;font-weight:700;color:var(--tx3);margin-bottom:10px;margin-top:16px}
+.ptag{font-size:11px;padding:4px 10px;border-radius:20px;display:inline-flex;align-items:center;gap:5px;font-weight:600;margin-bottom:12px}
+.rrow{text-align:center;margin-top:14px;padding-top:12px;border-top:0.5px solid var(--bd)}
+.rbtn{font-size:12px;color:var(--tx2);background:none;border:none;cursor:pointer;text-decoration:underline}
+.info-box{border:0.5px solid var(--bd);border-radius:var(--rl);padding:14px 16px;background:var(--bg2);margin-bottom:14px}
+</style>
+</head>
+<body>
+<div class="device">
+<div class="sbar"><span class="st" id="stime">9:41</span><span class="si">GIFTWISE</span></div>
+<div class="inner">
+
+<div id="s-home" class="screen active">
+  <div class="tb"><span class="ttg">GIFTWISE</span><div style="display:flex;gap:10px"><button class="tac" onclick="show('s-cal')">Calendario</button><button class="tac" onclick="show('s-people')">Personas</button></div></div>
+  <div class="info-box">
+    <div style="font-size:10px;letter-spacing:.08em;font-weight:700;color:var(--tx3);margin-bottom:5px">EL MÉTODO</div>
+    <div style="font-size:14px;color:var(--tx);line-height:1.55;font-style:italic">"No preguntamos qué le gusta. Observamos cómo es."</div>
+  </div>
+  <div class="slbl" style="margin-top:0">PRÓXIMAS FECHAS</div>
+  <div id="home-upcoming"></div>
+  <div class="slbl">PERSONAS</div>
+  <div id="home-plist"></div>
+  <button class="bfull bdark" onclick="show('s-add-person')" style="margin-top:8px">+ Nueva persona</button>
+</div>
+
+<div id="s-cal" class="screen">
+  <div class="tb"><button class="bghost" onclick="show('s-home')">← Volver</button><span class="ttg">CALENDARIO</span><span></span></div>
+  <div class="cal-hd">
+    <div class="cal-mn" id="cal-title"></div>
+    <div class="cal-nb"><button onclick="calNav(-1)">‹</button><button onclick="calNav(1)">›</button></div>
+  </div>
+  <div class="cal-grid" id="cal-grid"></div>
+  <div class="slbl">EVENTOS DEL MES</div>
+  <div id="cal-events"></div>
+</div>
+
+<div id="s-people" class="screen">
+  <div class="tb"><button class="bghost" onclick="show('s-home')">← Volver</button><span class="ttg">PERSONAS</span><button class="tac" onclick="show('s-add-person')">+ Agregar</button></div>
+  <div id="people-list"></div>
+</div>
+
+<div id="s-add-person" class="screen">
+  <div class="tb"><button class="bghost" onclick="show('s-home')">← Volver</button><span class="ttg">NUEVA PERSONA</span><span></span></div>
+  <div class="fld"><label>Nombre</label><input type="text" id="np-n" placeholder="ej: Martina" oninput="chkNP()"></div>
+  <div class="fld"><label>Fecha de nacimiento</label><input type="date" id="np-dob" onchange="chkNP()"></div>
+  <div class="fld"><label>Género</label><div class="pg" id="npg-g">
+    <div class="pill" data-v="F" onclick="sp('npg-g',this);chkNP()">Femenino</div>
+    <div class="pill" data-v="M" onclick="sp('npg-g',this);chkNP()">Masculino</div>
+    <div class="pill" data-v="X" onclick="sp('npg-g',this);chkNP()">Otro</div>
+  </div></div>
+  <div class="fld"><label>Vínculo</label><div class="pg" id="npg-v">
+    <div class="pill" data-v="pareja" onclick="sp('npg-v',this);chkNP()">Pareja</div>
+    <div class="pill" data-v="familiar" onclick="sp('npg-v',this);chkNP()">Familiar</div>
+    <div class="pill" data-v="amigo" onclick="sp('npg-v',this);chkNP()">Amigo/a</div>
+    <div class="pill" data-v="trabajo" onclick="sp('npg-v',this);chkNP()">Trabajo</div>
+    <div class="pill" data-v="conocido" onclick="sp('npg-v',this);chkNP()">Conocido</div>
+  </div></div>
+  <div class="fld"><label>Presupuesto (ARS)</label><div class="tc">
+    <input type="number" id="np-pm" placeholder="mínimo" oninput="chkNP()">
+    <input type="number" id="np-px" placeholder="máximo" oninput="chkNP()">
+  </div></div>
+  <div class="bbar"><span class="hint" id="np-hint">Completá todos los campos</span><button class="btn" id="np-btn" onclick="saveNP()" disabled>Guardar</button></div>
+</div>
+
+<div id="s-a2" class="screen">
+  <div class="tb"><button class="bghost" onclick="show('s-people')">← Personas</button><span class="ttg">OCASIÓN</span><span class="tst">1 de 3</span></div>
+  <div class="pt"><div class="pf" style="width:20%"></div></div>
+  <div class="stit" id="a2-title">¿Cuál es la ocasión?</div>
+  <div class="ssub">Cada motivo activa un universo diferente.</div>
+  <div id="a2-cards"></div>
+  <div class="bbar"><span class="hint">Elegí una ocasión</span><button class="btn" id="a2-btn" onclick="goA3()" disabled>Continuar</button></div>
+</div>
+
+<div id="s-a3" class="screen">
+  <div class="tb"><span class="ttg" id="a3-tag">UNIVERSO</span><span class="tst">2 de 3</span></div>
+  <div class="pt"><div class="pf" id="a3-pf" style="width:38%"></div></div>
+  <div class="uspl" id="uspl"><div class="utg" id="utg"></div><div class="unm" id="unm"></div><div class="uq" id="uq"></div></div>
+  <div class="fbox"><div class="ftg">EXPEDIENTE</div><div class="fln" id="a3-fln"></div><div id="a3-ps"></div></div>
+  <div style="font-size:13px;color:var(--tx2);line-height:1.6;margin-bottom:14px" id="a3-exp"></div>
+  <button class="bfull bacc" id="a3-cta" onclick="startB()">Empezar investigación</button>
+  <button class="bfull" id="a3-skip" style="display:none;margin-top:6px" onclick="skipToGifts()">Usar perfil guardado → ver regalos</button>
+</div>
+
+<div id="s-b" class="screen">
+  <div class="tb"><span class="ttg">MOTOR DE VALORES</span><span class="tst">3 de 3</span></div>
+  <div class="pt"><div class="pf" style="width:60%"></div></div>
+  <div class="ptbs">
+    <div class="ptb active" id="ptb-a" onclick="swP('a')">A — Cómo habla <span class="tbdg" id="tbdg-a">0</span></div>
+    <div class="ptb" id="ptb-b" onclick="swP('b')">B — Qué hace <span class="tbdg" id="tbdg-b">0</span></div>
+    <div class="ptb" id="ptb-c" onclick="swP('c')">C — Veto <span class="tbdg" id="tbdg-c">0</span></div>
+  </div>
+  <div class="narr" id="b-narr"></div>
+  <div class="cb"><span class="clbl" id="b-clbl"></span><div class="cdts" id="b-dots"></div></div>
+  <div id="b-clues"></div>
+  <div class="bbar"><span class="hint" id="b-hint">Al menos 1 en A y 1 en B</span><button class="btn" id="b-btn" onclick="goProf()" disabled>Ver perfil</button></div>
+</div>
+
+<div id="s-tie" class="screen">
+  <div class="tb"><span class="ttg">DESEMPATE</span><span></span></div>
+  <div class="stit">Hay un empate</div>
+  <div class="ssub" id="tie-sub"></div>
+  <div id="tie-opts"></div>
+  <div class="bbar"><span class="hint">¿Cuál la define más?</span><button class="btn" id="tie-btn" onclick="resTie()" disabled>Confirmar</button></div>
+</div>
+
+<div id="s-profile" class="screen">
+  <div class="tb"><span class="ttg">PERFIL</span><span class="tst">retrato</span></div>
+  <div class="pt"><div class="pf" style="width:90%"></div></div>
+
+  <!-- SHAREABLE CARD -->
+  <div id="prof-card" style="border-radius:18px;overflow:hidden;margin-bottom:16px;position:relative;box-shadow:0 4px 24px rgba(0,0,0,0.18)">
+
+    <!-- Card header — universe color -->
+    <div id="prof-card-header" style="padding:22px 22px 18px;position:relative">
+      <div id="prof-universe-lbl" style="font-size:10px;letter-spacing:.12em;font-weight:700;margin-bottom:10px;opacity:.65"></div>
+      <div id="prof-person-name" style="font-size:28px;font-weight:700;line-height:1.1;margin-bottom:6px"></div>
+      <div id="prof-archetype-name" style="font-size:14px;font-weight:600;opacity:.8;margin-bottom:0;letter-spacing:.02em"></div>
+      <!-- decorative dots -->
+      <div style="position:absolute;top:16px;right:18px;display:flex;gap:5px;opacity:.3">
+        <div style="width:7px;height:7px;border-radius:50%;background:currentColor"></div>
+        <div style="width:7px;height:7px;border-radius:50%;background:currentColor"></div>
+        <div style="width:7px;height:7px;border-radius:50%;background:currentColor"></div>
+      </div>
+    </div>
+
+    <!-- Card body — description -->
+    <div id="prof-card-body" style="padding:18px 22px 20px;background:rgba(0,0,0,0.18)">
+      <div id="prof-archetype-desc" style="font-size:14px;line-height:1.75;margin-bottom:18px;font-style:italic;opacity:.92"></div>
+
+      <!-- Vector P visual — horizontal pills -->
+      <div id="prof-vector-pills" style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px"></div>
+
+      <!-- Veto chip if applicable -->
+      <div id="prof-veto-chip" style="display:none;font-size:11px;padding:5px 11px;border-radius:20px;background:rgba(200,50,50,0.25);border:0.5px solid rgba(200,50,50,0.4);display:inline-block;margin-bottom:16px"></div>
+
+      <!-- Footer row -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:0.5px solid rgba(255,255,255,0.15)">
+        <span style="font-size:10px;letter-spacing:.1em;font-weight:700;opacity:.45">GIFTWISE</span>
+        <div style="display:flex;gap:8px">
+          <span id="prof-d-chip" style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,0.12)"></span>
+          <span id="prof-coh-chip" style="font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,0.12)"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Share button -->
+  <button onclick="shareProfile()" class="bfull" style="margin-bottom:6px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px">
+    <span>Compartir este perfil</span><span style="font-size:16px">↗</span>
+  </button>
+
+  <!-- Gift CTA — secondary -->
+  <button class="bfull bacc" id="prof-cta" onclick="genGifts()" style="margin-bottom:6px">Ver los 3 regalos personalizados</button>
+
+  <!-- Veto detail — collapsed -->
+  <div id="prof-veto-detail" style="display:none;margin-top:8px">
+    <div class="vbox"><div class="vlbl">ZONA VETADA — LO QUE NUNCA REGALAR</div><div class="vtxt" id="prof-vt"></div></div>
+  </div>
+  <button class="bghost" onclick="toggleVeto()" style="font-size:12px;color:var(--tx3);padding:6px 0;width:100%;text-align:center" id="prof-veto-toggle">Ver zona vetada</button>
+</div>
+
+<div id="s-gifts" class="screen">
+  <div class="tb"><span class="ttg">3 REGALOS</span><span class="tst">listo</span></div>
+  <div class="pt"><div class="pf" style="width:100%"></div></div>
+  <div id="g-load" class="lgif">
+    <div class="lgt">Generando tus regalos...</div>
+    <div class="lgs">Calculando el vector de perfil · Creando imágenes</div>
+    <div class="lgp"><div class="lgf"></div></div>
+  </div>
+  <div id="g-content" style="display:none">
+    <div id="g-ptag"></div>
+    <div class="vbox"><div class="vlbl">NUNCA REGALES</div><div class="vtxt" id="g-veto"></div></div>
+    <div id="g-grid"></div>
+    <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+      <button id="no-me-convence" class="bfull" onclick="genGifts(true)" style="border-color:var(--bd2);font-weight:600">
+        No me convence ninguno — ver 6 nuevos
+      </button>
+      <div class="rrow"><button class="rbtn" onclick="restart()">Empezar de nuevo</button></div>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+// CONSTANTS
+// ═══════════════════════════════════════════════════════════════════════
+const VLS=['util','vinc','conoc','expr','simpl','exp','rec'];
+const NMS={util:'Utilidad',vinc:'Vínculo',conoc:'Conocimiento',expr:'Expresión',simpl:'Simplicidad',exp:'Experiencia',rec:'Reconocimiento'};
+const ICO={util:'⚙',vinc:'♡',conoc:'◎',expr:'✦',simpl:'○',exp:'↗',rec:'★'};
+const VCL={util:'#6B63D4',vinc:'#1a9e75',conoc:'#2878d4',expr:'#c44878',simpl:'#a06818',exp:'#4a8818',rec:'#c83030'};
+const TGL={util:'Mide el mundo por lo que resuelve.',vinc:'Su lenguaje es el afecto y la memoria.',conoc:'Necesita entender antes de valorar.',expr:'Ve el mundo en términos de estética.',simpl:'Encontró paz en lo esencial.',exp:'Colecciona momentos, no cosas.',rec:'La imagen importa tanto como el contenido.'};
+const VTD={util:'lo decorativo sin función — si no sirve, no entra.',vinc:'lo impersonal — sin historia no significa nada.',conoc:'lo arbitrario — necesita lógica detrás.',expr:'lo ordinario — lo que tienen todos es un insulto.',simpl:'el exceso — más cosas es ruido y lo agota.',exp:'lo predecible — necesita que algo lo sorprenda.',rec:'lo barato — la presentación habla antes que el contenido.'};
+const VLC={pareja:{bg:'#fdf0f3',tx:'#8b1a35'},familiar:{bg:'#f0f7f0',tx:'#1e5c2c'},amigo:{bg:'#fff8e7',tx:'#7a5500'},trabajo:{bg:'#f0f4fc',tx:'#1a3a6b'},conocido:{bg:'#f1efe8',tx:'#2c2c2a'}};
+const VLL={pareja:'Pareja',familiar:'Familiar',amigo:'Amigo/a',trabajo:'Trabajo',conocido:'Conocido'};
+const MNS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const MNS3=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
+const DNS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+
+const UNV={
+  romantic:{lb:'Universo Romántico',bg:'#2d1b24',tx:'#f4c0d1',bd:'#d4607a',pb:'#d4607a',pc:'#d4607a',
+    q:'"Hay personas que no se explican — se sienten."',
+    pA:'"Las palabras que usa sin que nadie se lo pida son las más honestas."',
+    pB:'"Lo que hace cuando recibe no se puede fingir."',
+    pC:'"Lo que critica sin filtro define lo que no puede tolerar."',
+    rv:'"Caso resuelto."'},
+  friend:{lb:'Universo Cómplice',bg:'#2b2000',tx:'#fac775',bd:'#d4a017',pb:'#ba7517',pc:'#d4a017',
+    q:'"¿Cuántas veces ya fallaste? Hoy no va a pasar."',
+    pA:'"Los verbos que repite sin darse cuenta. Esos."',
+    pB:'"Vas a reconocer todo lo que hace con lo que recibe."',
+    pC:'"¿Qué la haría poner los ojos en blanco?"',
+    rv:'"Ahí está."'},
+  family:{lb:'Universo Familiar',bg:'#0f2415',tx:'#9fe1cb',bd:'#4a9e5c',pb:'#4a9e5c',pc:'#4a9e5c',
+    q:'"Las personas que más queremos son las que más damos por sentadas."',
+    pA:'"Esas palabras que repite desde siempre sin notarlo."',
+    pB:'"Lo que viste mil veces sin prestarle atención."',
+    pC:'"Lo que le molestaría recibir — eso que sabés."',
+    rv:'"El regalo que demuestra que sí la conocés."'},
+  work:{lb:'Universo Profesional',bg:'#0d1b2e',tx:'#b5d4f4',bd:'#4a6fa5',pb:'#185fa5',pc:'#4a6fa5',
+    q:'"Un regalo laboral dice más de vos que de ellos."',
+    pA:'"Lo que nombra para describir valor y calidad."',
+    pB:'"Información sin ruido emocional."',
+    pC:'"Lo que la incomodaría recibir en este contexto."',
+    rv:'"Perfil definido."'}
+};
+
+const OCS={
+  pareja:[{t:'Aniversario',s:'La fecha que lo cambió todo',u:'romantic'},{t:'Sin motivo — porque sí',s:'El mejor tipo de regalo',u:'romantic'},{t:'Cumpleaños',s:'Su día',u:'romantic'},{t:'Navidad',s:'Fin de año juntos',u:'romantic'}],
+  familiar:[{t:'Cumpleaños',s:'Su día especial',u:'family'},{t:'Navidad / fin de año',s:'La fecha de siempre',u:'family'},{t:'Día de la madre/padre',s:'Homenaje',u:'family'},{t:'Graduación',s:'Un logro enorme',u:'family'},{t:'Mudanza',s:'Un nuevo capítulo',u:'family'}],
+  amigo:[{t:'Cumpleaños',s:'Fiesta o no, se festeja',u:'friend'},{t:'Sin motivo',s:'El gesto más genuino',u:'friend'},{t:'Navidad / fin de año',s:'Cierre del año',u:'friend'},{t:'Ascenso',s:'El mérito que se reconoce',u:'work'},{t:'Baby shower',s:'Llega alguien nuevo',u:'friend'}],
+  trabajo:[{t:'Cumpleaños',s:'Con la confianza justa',u:'work'},{t:'Despedida',s:'Fin de una etapa',u:'work'},{t:'Ascenso / logro',s:'Reconocer el mérito',u:'work'},{t:'Navidad / fin de año',s:'Cierre de ciclo',u:'work'}],
+  conocido:[{t:'Navidad / fin de año',s:'El gesto que corresponde',u:'work'},{t:'Agradecimiento',s:'Por algo que hizo',u:'work'}]
+};
+
+// ═══════════════════════════════════════════════════════════════════════
+// MATHEMATICAL MODEL — implements the full vector P system
+// ═══════════════════════════════════════════════════════════════════════
+const LAMBDA = 0.7;  // veto intensity
+const W_A = 0.35;    // language weight
+const W_B = 0.45;    // behavior weight
+
+function computeProfile(countsA, countsB, countsC) {
+  // Step 1: Positive scores Sᵢ = wA·Aᵢ + wB·Bᵢ
+  const S = {};
+  VLS.forEach(v => { S[v] = W_A * (countsA[v]||0) + W_B * (countsB[v]||0); });
+
+  // Step 2: Veto factors VETOᵢ = e^(−λ·Cᵢ)
+  const VETO = {};
+  VLS.forEach(v => { VETO[v] = Math.exp(-LAMBDA * (countsC[v]||0)); });
+
+  // Step 3: Final scores Fᵢ = Sᵢ · VETOᵢ
+  const F = {};
+  VLS.forEach(v => { F[v] = S[v] * VETO[v]; });
+
+  // Step 4: Normalize → Pᵢ = Fᵢ / ∑Fᵢ
+  const sumF = VLS.reduce((s,v) => s + F[v], 0);
+  const P = {};
+  if (sumF > 0) {
+    VLS.forEach(v => { P[v] = F[v] / sumF; });
+  } else {
+    VLS.forEach(v => { P[v] = 1/7; });
+  }
+
+  // Step 5: Sort by P descending
+  const sorted = [...VLS].sort((a,b) => P[b] - P[a]);
+
+  // Step 6: Dominance index D = Pmax − P₂
+  const D = sorted.length >= 2 ? P[sorted[0]] - P[sorted[1]] : 1;
+
+  // Step 7: Coherence COH = corr(Aᵢ, Bᵢ)
+  const arrA = VLS.map(v => countsA[v]||0);
+  const arrB = VLS.map(v => countsB[v]||0);
+  const COH = pearsonCorr(arrA, arrB);
+
+  return { P, S, VETO, F, sorted, D, COH };
+}
+
+function pearsonCorr(a, b) {
+  const n = a.length;
+  const mA = a.reduce((s,x)=>s+x,0)/n;
+  const mB = b.reduce((s,x)=>s+x,0)/n;
+  const num = a.reduce((s,x,i)=>s+(x-mA)*(b[i]-mB),0);
+  const dA = Math.sqrt(a.reduce((s,x)=>s+(x-mA)**2,0));
+  const dB = Math.sqrt(b.reduce((s,x)=>s+(x-mB)**2,0));
+  if(dA===0||dB===0) return 0;
+  return num/(dA*dB);
+}
+
+function dominanceLabel(D) {
+  if(D < 0.05) return {lbl:'Perfil equilibrado',desc:'Recomienda combinando los top 3 valores'};
+  if(D < 0.15) return {lbl:'Dominante leve',desc:'El primer valor guía, el segundo matiza'};
+  return {lbl:'Dominante fuerte',desc:'Alta confianza en el valor principal'};
+}
+
+function cohLabel(COH) {
+  const c = isNaN(COH) ? 0 : COH;
+  if(c > 0.70) return {lbl:'Alta coherencia',desc:'Perfil confiable'};
+  if(c > 0.40) return {lbl:'Coherencia media',desc:'Puede necesitar más señales'};
+  return {lbl:'Baja coherencia',desc:'Lenguaje y conducta divergen'};
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// GIFT DATABASE
+// ═══════════════════════════════════════════════════════════════════════
+const GIFT_DB = [
+  // EXPERIENCIA
+  {id:'exp01',n:'Entrada para show o recital en vivo',gv:[0.05,0.15,0.05,0.10,0.05,0.55,0.05],
+   w:'Un momento único e irrepetible — exactamente lo que esta persona valora.',img:'concert live music show stage crowd excitement night',s:'entradas recital show concierto',vals:['exp'],bad:[],age_min:16,age_max:45,vin:['amigo','pareja'],mot:['cumpleaños','aniversario','sin motivo'],bt:'m'},
+  {id:'exp02',n:'Cena en restaurante especial',gv:[0.10,0.35,0.05,0.15,0.05,0.25,0.05],
+   w:'Un ambiente cuidado, buena compañía y una noche que se convierte en recuerdo.',img:'elegant restaurant fine dining candlelight table atmosphere',s:'restaurante especial cena experiencia',vals:['exp','vinc'],bad:[],age_min:20,age_max:99,vin:['pareja','amigo','familiar'],mot:['aniversario','cumpleaños'],bt:'m'},
+  {id:'exp03',n:'Taller o curso de algo que le apasiona',gv:[0.05,0.10,0.25,0.10,0.05,0.40,0.05],
+   w:'Aprender haciendo algo nuevo es exactamente su tipo de regalo ideal.',img:'creative workshop hands-on pottery cooking learning experience',s:'taller curso experiencia presencial',vals:['exp','conoc'],bad:[],age_min:18,age_max:60,vin:['amigo','pareja','familiar'],mot:['cumpleaños','sin motivo'],bt:'m'},
+  {id:'exp04',n:'Escape room o actividad grupal',gv:[0.05,0.20,0.10,0.05,0.05,0.50,0.05],
+   w:'Resolver algo juntos genera una energía que ningún objeto puede replicar.',img:'escape room puzzle group adventure challenge fun',s:'escape room actividad grupal aventura',vals:['exp'],bad:[],age_min:16,age_max:45,vin:['amigo'],mot:['cumpleaños','sin motivo'],bt:'m'},
+  {id:'exp05',n:'Excursión o viaje de un día',gv:[0.05,0.15,0.10,0.10,0.05,0.50,0.05],
+   w:'Una aventura planificada por vos, vivida por los dos.',img:'day trip travel adventure scenic landscape nature outdoor',s:'excursion viaje dia tour',vals:['exp'],bad:['simpl'],age_min:18,age_max:55,vin:['pareja','amigo'],mot:['aniversario','cumpleaños'],bt:'h'},
+  {id:'exp06',n:'Clase de cocina o cata de vinos',gv:[0.10,0.15,0.20,0.10,0.05,0.35,0.05],
+   w:'Una experiencia gastronómica bien elegida es difícil de olvidar.',img:'wine tasting cooking class gourmet chef experience elegant',s:'cata vinos clase cocina experiencia gourmet',vals:['exp','conoc'],bad:[],age_min:22,age_max:70,vin:['pareja','amigo','familiar'],mot:['aniversario','cumpleaños','navidad'],bt:'m'},
+  {id:'exp07',n:'Sesión de spa o masajes premium',gv:[0.05,0.15,0.05,0.10,0.25,0.35,0.05],
+   w:'Regalá bienestar real: algo que lo desconecte y lo recargue.',img:'luxury spa massage wellness relaxation premium serene',s:'spa masajes bienestar relajacion',vals:['exp','simpl'],bad:[],age_min:25,age_max:70,vin:['pareja','familiar','amigo'],mot:['cumpleaños','navidad'],bt:'m'},
+  // VÍNCULO
+  {id:'vinc01',n:'Libro de fotos personalizado',gv:[0.05,0.55,0.05,0.15,0.05,0.10,0.05],
+   w:'Memoria tangible. Cada vez que lo abra, te va a recordar a vos.',img:'custom photo book album hardcover personal memories warm',s:'libro album fotos personalizado',vals:['vinc'],bad:['simpl'],age_min:20,age_max:99,vin:['pareja','familiar','amigo'],mot:['aniversario','cumpleaños','navidad'],bt:'m'},
+  {id:'vinc02',n:'Joyería con grabado personal',gv:[0.05,0.40,0.05,0.30,0.05,0.05,0.10],
+   w:'Una pieza única que lleva algo de vos — o de quien la recibe.',img:'personalized engraved jewelry necklace bracelet gift elegant silver',s:'joyeria grabado personalizado regalo',vals:['vinc','expr'],bad:[],age_min:18,age_max:70,vin:['pareja','amigo','familiar'],mot:['aniversario','cumpleaños'],bt:'h'},
+  {id:'vinc03',n:'Caja curada con objetos especiales',gv:[0.05,0.50,0.05,0.15,0.10,0.10,0.05],
+   w:'Cada elemento fue elegido pensando en esa persona en particular.',img:'curated gift box special items wrapped beautiful presentation',s:'caja regalo personalizada especial curada',vals:['vinc'],bad:[],age_min:15,age_max:99,vin:['pareja','amigo','familiar'],mot:['cumpleaños','navidad','aniversario'],bt:'m'},
+  {id:'vinc04',n:'Sesión de fotos juntos',gv:[0.05,0.40,0.05,0.20,0.05,0.20,0.05],
+   w:'Un momento capturado para siempre. Habla de que la relación importa.',img:'professional photo session portrait beautiful lighting warm',s:'sesion fotos retrato regalo experiencia',vals:['vinc','exp'],bad:[],age_min:18,age_max:70,vin:['pareja','amigo'],mot:['aniversario','cumpleaños'],bt:'m'},
+  // UTILIDAD
+  {id:'util01',n:'Auriculares bluetooth de calidad',gv:[0.50,0.05,0.10,0.10,0.10,0.10,0.05],
+   w:'Algo que usa todos los días y que mejora directamente su rutina.',img:'wireless bluetooth headphones quality product photography minimal',s:'auriculares bluetooth calidad',vals:['util'],bad:[],age_min:15,age_max:50,vin:['amigo','familiar','pareja'],mot:['cumpleaños','navidad'],bt:'h'},
+  {id:'util02',n:'Termo premium para café o mate',gv:[0.45,0.10,0.05,0.10,0.20,0.05,0.05],
+   w:'Un objeto cotidiano que se vuelve ritual. Lo va a usar cada mañana.',img:'premium thermos coffee mate quality stainless steel product',s:'termo cafe mate premium calidad',vals:['util','simpl'],bad:[],age_min:18,age_max:70,vin:['amigo','familiar','trabajo','conocido'],mot:['cumpleaños','navidad'],bt:'l'},
+  {id:'util03',n:'Kit de skincare o higiene premium',gv:[0.30,0.10,0.05,0.15,0.25,0.10,0.05],
+   w:'Cuidado personal de calidad: simple, útil, se consume sin drama.',img:'skincare beauty kit product photography clean minimal premium',s:'skincare kit belleza cuidado personal',vals:['util','simpl'],bad:[],age_min:18,age_max:60,vin:['amigo','pareja','familiar'],mot:['cumpleaños','navidad'],bt:'m'},
+  {id:'util04',n:'Suscripción digital (Spotify, Netflix)',gv:[0.40,0.05,0.15,0.05,0.25,0.05,0.05],
+   w:'Algo que usa todos los meses sin tener que pensar. Simple y útil.',img:'digital streaming subscription gift card minimal design tech',s:'suscripcion digital streaming',vals:['util','simpl'],bad:[],age_min:15,age_max:50,vin:['amigo','familiar'],mot:['cumpleaños','navidad'],bt:'l'},
+  {id:'util05',n:'Set de cocina de calidad',gv:[0.50,0.10,0.10,0.10,0.10,0.05,0.05],
+   w:'Para quien cocina, un buen cuchillo es un placer real, no un objeto.',img:'kitchen chef knife set quality cookware product photography',s:'set cocina cuchillo sarten calidad',vals:['util'],bad:[],age_min:22,age_max:65,vin:['familiar','pareja'],mot:['cumpleaños','navidad'],bt:'m'},
+  {id:'util06',n:'Mochila o bolso premium',gv:[0.40,0.10,0.05,0.15,0.10,0.10,0.10],
+   w:'Un objeto que acompaña cada día y que, bien elegido, dura años.',img:'quality backpack bag leather premium product photography',s:'mochila bolso calidad premium',vals:['util'],bad:[],age_min:18,age_max:45,vin:['amigo','familiar','trabajo'],mot:['cumpleaños','graduación','navidad'],bt:'h'},
+  // CONOCIMIENTO
+  {id:'conoc01',n:'Libro de tapa dura especializado',gv:[0.10,0.15,0.55,0.10,0.05,0.05,0.00],
+   w:'Elegido con criterio, un buen libro demuestra que lo escuchaste.',img:'hardcover book beautiful design knowledge premium editorial',s:'libro tapa dura especializado',vals:['conoc'],bad:[],age_min:16,age_max:99,vin:['amigo','familiar','pareja'],mot:['cumpleaños','navidad'],bt:'l'},
+  {id:'conoc02',n:'Suscripción a plataforma de aprendizaje',gv:[0.10,0.05,0.50,0.05,0.10,0.15,0.05],
+   w:'Acceso a los mejores del mundo en lo que le apasiona.',img:'online learning platform subscription laptop course knowledge',s:'masterclass curso online suscripcion',vals:['conoc','exp'],bad:[],age_min:18,age_max:60,vin:['amigo','familiar'],mot:['cumpleaños','navidad','graduación'],bt:'m'},
+  {id:'conoc03',n:'Juego de mesa estratégico',gv:[0.05,0.20,0.45,0.10,0.10,0.05,0.05],
+   w:'Un reto intelectual bien elegido lo puede ocupar semanas.',img:'strategy board game chess puzzle intellectual gift',s:'juego mesa estrategia puzzle desafiante',vals:['conoc'],bad:[],age_min:14,age_max:60,vin:['amigo','familiar'],mot:['cumpleaños','navidad'],bt:'l'},
+  // EXPRESIÓN
+  {id:'expr01',n:'Set de materiales creativos premium',gv:[0.05,0.10,0.10,0.55,0.05,0.10,0.05],
+   w:'Las herramientas perfectas para lo que ya lleva adentro.',img:'premium art supplies watercolor paint brushes creative aesthetic',s:'materiales arte acuarela creativos premium',vals:['expr'],bad:[],age_min:15,age_max:60,vin:['amigo','pareja','familiar'],mot:['cumpleaños','navidad'],bt:'m'},
+  {id:'expr02',n:'Cámara instantánea Instax',gv:[0.05,0.25,0.05,0.40,0.05,0.15,0.05],
+   w:'Captura momentos de forma tangible con estética propia.',img:'instax instant camera polaroid film photography creative',s:'camara instax fotos instantaneas',vals:['expr','vinc'],bad:[],age_min:16,age_max:35,vin:['amigo','pareja'],mot:['cumpleaños','sin motivo'],bt:'m'},
+  {id:'expr03',n:'Accesorio de diseñador independiente',gv:[0.05,0.05,0.05,0.55,0.10,0.05,0.15],
+   w:'Algo que nadie más tiene. Elegido pensando en cómo ve el mundo.',img:'independent designer fashion accessory unique handmade artisan',s:'accesorio moda diseñador independiente unico',vals:['expr'],bad:['simpl'],age_min:18,age_max:45,vin:['amigo','pareja'],mot:['cumpleaños','aniversario'],bt:'h'},
+  {id:'expr04',n:'Objeto de diseño para el hogar',gv:[0.10,0.05,0.10,0.50,0.10,0.05,0.10],
+   w:'Estética con función. Un objeto bien diseñado transforma el espacio.',img:'designer home decor object minimal aesthetic functional beautiful',s:'objeto diseño hogar decorativo regalo',vals:['expr'],bad:['util'],age_min:22,age_max:60,vin:['pareja','familiar'],mot:['mudanza','navidad','cumpleaños'],bt:'m'},
+  // SIMPLICIDAD
+  {id:'simpl01',n:'Vela aromática o difusor premium',gv:[0.10,0.10,0.05,0.20,0.45,0.05,0.05],
+   w:'Consumible, minimalista, sin acumulación. Puro disfrute sensorial.',img:'luxury scented candle minimalist clean white design premium',s:'vela aromatica premium difusor',vals:['simpl'],bad:[],age_min:20,age_max:70,vin:['amigo','familiar','trabajo','conocido'],mot:['navidad','cumpleaños'],bt:'l'},
+  {id:'simpl02',n:'Set de café o té specialty',gv:[0.20,0.10,0.10,0.05,0.45,0.05,0.05],
+   w:'Se acaba, no ocupa espacio, genera un ritual diario que agradece.',img:'specialty coffee tea gift gourmet premium packaging minimal',s:'cafe specialty te regalo gourmet',vals:['simpl','util'],bad:[],age_min:20,age_max:70,vin:['amigo','familiar','trabajo'],mot:['navidad','cumpleaños'],bt:'l'},
+  {id:'simpl03',n:'Kit de snacks gourmet',gv:[0.10,0.15,0.05,0.05,0.55,0.05,0.05],
+   w:'Para comer, disfrutar y no guardar nada. Que desaparezca es el punto.',img:'gourmet snacks food premium gift basket delicatessen',s:'snacks gourmet delicatessen regalo',vals:['simpl'],bad:[],age_min:18,age_max:70,vin:['familiar','amigo','trabajo','conocido'],mot:['navidad','cumpleaños'],bt:'l'},
+  {id:'simpl04',n:'Experiencia de spa o bienestar',gv:[0.05,0.10,0.05,0.10,0.35,0.30,0.05],
+   w:'Tiempo para él/ella. Sin objeto que guardar, solo sensación y recuerdo.',img:'spa wellness gift peaceful relaxation minimal serene',s:'spa bienestar meditacion regalo',vals:['simpl','exp'],bad:[],age_min:22,age_max:65,vin:['pareja','amigo','familiar'],mot:['cumpleaños','navidad'],bt:'m'},
+  // RECONOCIMIENTO
+  {id:'rec01',n:'Perfume de marca premium',gv:[0.05,0.05,0.05,0.25,0.10,0.05,0.45],
+   w:'La presentación importa. La marca habla antes de que lo abra.',img:'luxury perfume bottle elegant premium brand glass packaging',s:'perfume premium marca lujo',vals:['rec'],bad:[],age_min:18,age_max:70,vin:['pareja','amigo','familiar'],mot:['cumpleaños','aniversario','navidad'],bt:'h'},
+  {id:'rec02',n:'Billetera o cartera de cuero premium',gv:[0.20,0.05,0.05,0.15,0.10,0.05,0.40],
+   w:'Un accesorio de calidad que se nota cada vez que lo saca.',img:'premium leather wallet bag quality brand gift elegant brown',s:'billetera cartera cuero premium marca',vals:['rec','util'],bad:[],age_min:20,age_max:60,vin:['pareja','familiar','trabajo'],mot:['cumpleaños','navidad'],bt:'h'},
+  {id:'rec03',n:'Zapatillas o ropa de marca reconocida',gv:[0.05,0.05,0.05,0.25,0.05,0.10,0.45],
+   w:'Algo que lleva puesto frente a otros. El nivel se ve.',img:'brand sneakers premium fashion clothing quality gift',s:'zapatillas ropa marca premium',vals:['rec'],bad:[],age_min:16,age_max:45,vin:['amigo','pareja'],mot:['cumpleaños','navidad'],bt:'h'},
+  {id:'rec04',n:'Cena en lugar reconocido y prestigioso',gv:[0.05,0.20,0.05,0.15,0.05,0.15,0.35],
+   w:'No solo la experiencia — el nombre del lugar también importa.',img:'prestigious restaurant recognized venue elegant dining experience',s:'cena restaurante reconocido premium',vals:['rec','exp'],bad:[],age_min:25,age_max:70,vin:['pareja','familiar'],mot:['aniversario','cumpleaños'],bt:'h'},
+  // AGE-SPECIFIC
+  {id:'teen01',n:'Gift card de tienda favorita',gv:[0.40,0.05,0.05,0.20,0.10,0.10,0.10],
+   w:'Le deja elegir lo que realmente quiere — lo mejor a esta edad.',img:'gift card shopping retail teen young modern',s:'gift card tienda regalo',vals:['util'],bad:['vinc'],age_min:14,age_max:22,vin:['familiar','amigo'],mot:['cumpleaños','navidad'],bt:'l'},
+  {id:'senior01',n:'Kit de jardinería o huerta urbana',gv:[0.30,0.15,0.15,0.10,0.10,0.15,0.05],
+   w:'Un regalo que crece. Literal y figuradamente.',img:'herb garden kit urban gardening plants gift premium',s:'jardineria huerta urbana kit regalo',vals:['exp','util'],bad:[],age_min:50,age_max:99,vin:['familiar'],mot:['cumpleaños','navidad'],bt:'l'},
+  {id:'baby01',n:'Canasta o set para bebé',gv:[0.35,0.40,0.05,0.05,0.05,0.05,0.05],
+   w:'Algo práctico y bien presentado para un momento que lo necesita.',img:'baby shower gift set hamper cute pastel newborn',s:'set bebe canasta maternidad regalo',vals:['util','vinc'],bad:[],age_min:0,age_max:99,vin:['amigo','familiar'],mot:['baby shower'],bt:'m'},
+  {id:'grad01',n:'Set de escritorio o productividad premium',gv:[0.45,0.10,0.15,0.10,0.10,0.05,0.05],
+   w:'Arranca una nueva etapa. Un regalo que la acompaña desde el primer día.',img:'desk office set premium productivity accessories professional',s:'set oficina productividad escritorio regalo',vals:['util'],bad:[],age_min:20,age_max:35,vin:['familiar','amigo'],mot:['graduación'],bt:'m'},
+];
+
+
+// ═══════════════════════════════════════════════════════════════════════
+// GIFT SELECTION ENGINE — uses vector P + full scoring
+// ═══════════════════════════════════════════════════════════════════════
+function selectGifts(person, motivo, profile, count=3, excludeIds=[]) {
+  const { P, VETO, sorted } = profile;
+  const dominant = sorted[0];
+  const secondary = sorted[1] || null;
+  const age = getAge(person.dob);
+  const pmin = Number(person.pmin||0);
+  const pmax = Number(person.pmax||99999999);
+  const BT_ARS = {l:[0,20000], m:[10000,60000], h:[35000,200000]};
+
+  function scoreGift(g) {
+    // Core: P-weighted value alignment
+    let s = 0;
+    g.vals.forEach(v => { s += (P[v]||0) * 18; });
+    // Veto hard exclude
+    if(g.vals.some(v => VETO[v] < 0.25)) return -999;
+    if(g.bad.some(v => VETO[v] < 0.50)) s -= 6;
+    // Contextual bonuses
+    if(age >= (g.age_min||0) && age <= (g.age_max||99)) s += 3;
+    else s -= 3;
+    if(g.vin.includes(person.vinculo)) s += 4;
+    const ml = motivo.toLowerCase();
+    if(g.mot.some(m => ml.includes(m.toLowerCase().split(' ')[0])||m.toLowerCase().includes(ml.split(' ')[0]))) s += 5;
+    const bt = BT_ARS[g.bt];
+    if(pmin <= bt[1] && pmax >= bt[0]) s += 2;
+    else if(pmax < bt[0]) s -= 5;
+    // Exclude already shown
+    if(excludeIds.includes(g.id)) return -999;
+    // Small random variation
+    s += Math.random() * 0.8;
+    return s;
+  }
+
+  const scored = GIFT_DB
+    .map(g => ({...g, score: scoreGift(g)}))
+    .filter(g => g.score > -900)
+    .sort((a,b) => b.score - a.score);
+
+  // Pick with value diversity
+  const picks = [];
+  const usedVals = new Set();
+  for(const g of scored) {
+    if(picks.length >= count) break;
+    const main = g.vals[0];
+    if(!usedVals.has(main) || picks.length < count - Math.floor(count/3)) {
+      picks.push(g);
+      usedVals.add(main);
+    }
+  }
+  for(const g of scored) {
+    if(picks.length >= count) break;
+    if(!picks.find(p=>p.id===g.id)) picks.push(g);
+  }
+  while(picks.length < count) picks.push(GIFT_DB[picks.length % GIFT_DB.length]);
+
+  const ranks3 = ['Seguro','Sorpresa','Alternativo'];
+  return picks.slice(0,count).map((g,i) => ({
+    ...g,
+    rank: i < 3 ? ranks3[i] : `Opción ${i+1}`,
+    rankWhy: `${NMS[dominant]} ${Math.round(P[dominant]*100)}% · ${secondary?NMS[secondary]+' '+Math.round(P[secondary]*100)+'%':''}`
+  }));
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// SHOPPING LINKS
+// ═══════════════════════════════════════════════════════════════════════
+function buildLinks(gift, pmin, pmax) {
+  const q = encodeURIComponent(gift.s);
+  const slug = gift.s.replace(/ /g,'-').toLowerCase();
+  const links = [];
+  links.push({label:'MercadoLibre',icon:'🟡',url:`https://listado.mercadolibre.com.ar/${slug}?price=${pmin}-${pmax}`,cls:'gl-ml'});
+  if(gift.vals.includes('rec') || gift.bt==='h') {
+    links.push({label:'Amazon',icon:'📦',url:`https://www.amazon.com.ar/s?k=${q}&rh=p_36%3A${pmin*100}-${pmax*100}`,cls:'gl-amz'});
+    links.push({label:'Google Shopping',icon:'🔍',url:`https://www.google.com/search?q=${q}&tbm=shop&tbs=mr:1,price:1,ppr_min:${pmin},ppr_max:${pmax}`,cls:'gl-gs'});
+  } else if(gift.vals.includes('util') && gift.bt==='l') {
+    links.push({label:'Temu',icon:'🔴',url:`https://www.temu.com/search_result.html?search_key=${encodeURIComponent(gift.s)}`,cls:'gl-temu'});
+    links.push({label:'Google Shopping',icon:'🔍',url:`https://www.google.com/search?q=${q}&tbm=shop&tbs=mr:1,price:1,ppr_min:${pmin},ppr_max:${pmax}`,cls:'gl-gs'});
+  } else {
+    links.push({label:'Amazon',icon:'📦',url:`https://www.amazon.com.ar/s?k=${q}&rh=p_36%3A${pmin*100}-${pmax*100}`,cls:'gl-amz'});
+    links.push({label:'Google Shopping',icon:'🔍',url:`https://www.google.com/search?q=${q}&tbm=shop&tbs=mr:1,price:1,ppr_min:${pmin},ppr_max:${pmax}`,cls:'gl-gs'});
+  }
+  return links;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// PHRASES — shuffled, concrete, behavioral
+// ═══════════════════════════════════════════════════════════════════════
+const PH_A = [
+  {t:"¿Para qué sirve esto exactamente?",v:'util'},{t:"Tiene que funcionar, lo demás es accesorio.",v:'util'},
+  {t:"'Si no lo uso, ¿para qué lo tengo?'",v:'util'},{t:"Habla de eficiencia y cuánto rinde cada cosa.",v:'util'},
+  {t:"'Lo práctico primero, siempre.'",v:'util'},{t:"Mide todo por su utilidad real.",v:'util'},
+  {t:"'Prefiero que me den plata y lo elijo yo.'",v:'util'},{t:"Sin vueltas — soluciones concretas.",v:'util'},
+  {t:"'Eficiente o no sirve, así de simple.'",v:'util'},{t:"Habla de apps, atajos y herramientas.",v:'util'},
+  {t:"Pregunta cómo estás antes de hablar de sí.",v:'vinc'},{t:"Habla de sus amigos y familia constantemente.",v:'vinc'},
+  {t:"Recuerda el cumpleaños de todos, siempre.",v:'vinc'},{t:"Llora en las despedidas y reencuentros.",v:'vinc'},
+  {t:"'Las personas son lo más importante.'",v:'vinc'},{t:"Habla en 'nosotros' más que en 'yo'.",v:'vinc'},
+  {t:"Guarda mensajes viejos y fotos de todo.",v:'vinc'},{t:"Se emociona contando anécdotas de otros.",v:'vinc'},
+  {t:"'Me importa más cómo está que qué hace.'",v:'vinc'},{t:"Conecta todo con una persona o momento.",v:'vinc'},
+  {t:"Pregunta '¿por qué?' todo el tiempo.",v:'conoc'},{t:"Leyó sobre el tema antes de opinar.",v:'conoc'},
+  {t:"Le encanta debatir ideas por horas.",v:'conoc'},{t:"Conecta temas que parecen no tener relación.",v:'conoc'},
+  {t:"Cita autores o datos en charlas casuales.",v:'conoc'},{t:"Investiga a fondo antes de cualquier decisión.",v:'conoc'},
+  {t:"'Primero necesito entender la lógica.'",v:'conoc'},{t:"Habla con entusiasmo de lo que aprendió.",v:'conoc'},
+  {t:"'¿Cómo funciona esto exactamente?'",v:'conoc'},{t:"Tiene opinión formada sobre casi todo.",v:'conoc'},
+  {t:"Nota el diseño de cosas que nadie más ve.",v:'expr'},{t:"'Eso no tiene onda ni estética.'",v:'expr'},
+  {t:"Habla de colores, formas y composición.",v:'expr'},{t:"'Lo genérico no me representa para nada.'",v:'expr'},
+  {t:"Cuida cómo presenta todo lo que hace.",v:'expr'},{t:"'Si no tiene personalidad, no me interesa.'",v:'expr'},
+  {t:"Le molesta lo que tiene todo el mundo.",v:'expr'},{t:"Describe objetos con detalle sensorial.",v:'expr'},
+  {t:"Habla de marcas indie y diseño de autor.",v:'expr'},{t:"'Cómo se ve importa tanto como qué es.'",v:'expr'},
+  {t:"'Con poco me alcanza y me sobra.'",v:'simpl'},{t:"Dona o vende cosas regularmente.",v:'simpl'},
+  {t:"'Menos es más — en serio.'",v:'simpl'},{t:"Le molesta el desorden visible.",v:'simpl'},
+  {t:"'No me regales nada que ocupe espacio.'",v:'simpl'},{t:"Valora el espacio vacío en su casa.",v:'simpl'},
+  {t:"'Lo simple suele ser lo más inteligente.'",v:'simpl'},{t:"Habla de vivir con lo justo.",v:'simpl'},
+  {t:"'No necesito más cosas de las que tengo.'",v:'simpl'},{t:"Prefiere consumir antes que acumular.",v:'simpl'},
+  {t:"Habla de viajes y planes con los ojos brillando.",v:'exp'},{t:"'Prefiero gastar en experiencias que en cosas.'",v:'exp'},
+  {t:"Siempre tiene algo nuevo reservado o planeado.",v:'exp'},{t:"'Los mejores recuerdos no son objetos.'",v:'exp'},
+  {t:"Le encanta lo espontáneo e inesperado.",v:'exp'},{t:"'¿Para qué tener si podés vivir?'",v:'exp'},
+  {t:"Propone salidas y actividades nuevas seguido.",v:'exp'},{t:"Recuerda momentos con detalle pero no dónde dejó cosas.",v:'exp'},
+  {t:"'Quiero hacer cosas, no comprar cosas.'",v:'exp'},{t:"'¿Y si nos vamos a...?' — siempre tiene un plan.",v:'exp'},
+  {t:"Menciona marcas al hablar de sus cosas.",v:'rec'},{t:"Nota quién usa qué en cada situación.",v:'rec'},
+  {t:"'Hay cosas que se notan — y eso importa.'",v:'rec'},{t:"Habla de calidad refiriéndose a imagen y nivel.",v:'rec'},
+  {t:"'No es lo mismo, y quienes saben lo saben.'",v:'rec'},{t:"Le importa cómo lo ven en cada contexto.",v:'rec'},
+  {t:"'La presentación habla antes que el contenido.'",v:'rec'},{t:"Asocia sus objetos con quién es.",v:'rec'},
+  {t:"Prefiere tener menos pero que se note más.",v:'rec'},{t:"'Este tipo de cosas define el nivel.'",v:'rec'},
+];
+
+const PH_B = [
+  {t:"Lo usa el mismo día que lo recibe.",v:'util'},{t:"Lo adapta para que le sirva todavía más.",v:'util'},
+  {t:"Si no lo usa en días, lo regala sin drama.",v:'util'},{t:"Lo integra a su rutina en 24 horas.",v:'util'},
+  {t:"Lo exige al máximo, lo usa hasta romperlo.",v:'util'},{t:"Nunca guarda cosas 'por las dudas'.",v:'util'},
+  {t:"Siempre encuentra un uso práctico para todo.",v:'util'},{t:"Testea el regalo antes de decidir si lo queda.",v:'util'},
+  {t:"Lo lleva a todos lados si es portable.",v:'util'},{t:"Combina el regalo con cosas que ya usa.",v:'util'},
+  {t:"Lo guarda en un lugar especial de la casa.",v:'vinc'},{t:"Recuerda exactamente quién le regaló cada cosa.",v:'vinc'},
+  {t:"Se emociona cuando alguien le pregunta de dónde viene.",v:'vinc'},{t:"Lo valora más por quién lo dio que por qué es.",v:'vinc'},
+  {t:"Tiene una caja con 'cosas que importan'.",v:'vinc'},{t:"Cuenta la historia del regalo cuando lo muestra.",v:'vinc'},
+  {t:"Lo cuida más que otros objetos más caros.",v:'vinc'},{t:"Llora con regalos sencillos pero pensados.",v:'vinc'},
+  {t:"Lo relaciona con una persona o momento.",v:'vinc'},{t:"Guarda el packaging si tiene valor sentimental.",v:'vinc'},
+  {t:"Investiga el regalo antes de terminarlo de abrir.",v:'conoc'},{t:"Busca reseñas técnicas apenas lo recibe.",v:'conoc'},
+  {t:"Pregunta cómo se fabrica o de dónde viene.",v:'conoc'},{t:"Lo usa como punto de partida para aprender.",v:'conoc'},
+  {t:"Encuentra usos que nadie más hubiera pensado.",v:'conoc'},{t:"'¡No sabía que esto existía, es fascinante!'",v:'conoc'},
+  {t:"Lo recomienda con datos técnicos incluidos.",v:'conoc'},{t:"Le saca el máximo potencial investigando.",v:'conoc'},
+  {t:"Lo integra a un proyecto o interés actual.",v:'conoc'},{t:"Comparte curiosidades del objeto con otros.",v:'conoc'},
+  {t:"Le agrega algo propio al regalo.",v:'expr'},{t:"Lo usa diferente a como fue pensado.",v:'expr'},
+  {t:"Lo exhibe como parte de su estética.",v:'expr'},{t:"Saca fotos porque 'quedó muy bien'.",v:'expr'},
+  {t:"'Miren cómo quedó con esto otro.'",v:'expr'},{t:"Parece suyo desde el primer día.",v:'expr'},
+  {t:"Lo combina creativamente con otras cosas.",v:'expr'},{t:"Le da un uso inesperado y original.",v:'expr'},
+  {t:"Redecora algo para que el regalo encaje.",v:'expr'},{t:"'No lo usaría así, lo adaptaría de esta forma.'",v:'expr'},
+  {t:"Lo regala si no encaja — sin culpa.",v:'simpl'},{t:"No guarda el packaging ni los accesorios extra.",v:'simpl'},
+  {t:"Prefiere consumirlo rápido antes que guardarlo.",v:'simpl'},{t:"'Ya tengo demasiadas cosas como para sumar más.'",v:'simpl'},
+  {t:"Lo usa hasta terminarlo completamente.",v:'simpl'},{t:"Lo deja ir sin drama si no le suma.",v:'simpl'},
+  {t:"Evalúa si 'entra' en su vida antes de quedárselo.",v:'simpl'},{t:"Dona si no lo necesita en la primera semana.",v:'simpl'},
+  {t:"Reduce siempre antes de acumular.",v:'simpl'},{t:"Valora que no necesite mantenimiento.",v:'simpl'},
+  {t:"Convierte el regalo en un plan inmediato.",v:'exp'},{t:"'¿Vamos a probarlo juntos?'",v:'exp'},
+  {t:"Lo vive, no lo tiene guardado en un cajón.",v:'exp'},{t:"Lo activa sin esperar el 'momento perfecto'.",v:'exp'},
+  {t:"Lo integra a un evento o salida especial.",v:'exp'},{t:"'Fue increíble' — siempre.",v:'exp'},
+  {t:"Comparte la experiencia más que el objeto.",v:'exp'},{t:"Lo usa como excusa para hacer algo nuevo.",v:'exp'},
+  {t:"Lo recuerda por lo que generó, no por lo que es.",v:'exp'},{t:"'En cajón no — esto hay que usarlo ya.'",v:'exp'},
+  {t:"Foto en redes o con amigos el mismo día.",v:'rec'},{t:"Menciona la marca naturalmente al hablar de él.",v:'rec'},
+  {t:"Lo exhibe donde otros puedan verlo.",v:'rec'},{t:"Valora el packaging tanto como el contenido.",v:'rec'},
+  {t:"'Se nota la calidad — así se tiene que usar.'",v:'rec'},{t:"Lo cuida para que siempre se vea impecable.",v:'rec'},
+  {t:"Siente orgullo al mostrarlo a otros.",v:'rec'},{t:"'Este tipo de cosas marcan la diferencia.'",v:'rec'},
+  {t:"Lo asocia conscientemente a su imagen.",v:'rec'},{t:"Compara con opciones más baratas para validar.",v:'rec'},
+];
+
+const PH_C = [
+  {t:"'Esto no sirve para nada concreto.'",v:'util'},{t:"'¿Para qué existe este objeto exactamente?'",v:'util'},
+  {t:"'Es bonito pero no lo voy a usar nunca.'",v:'util'},{t:"'No resuelve ningún problema real.'",v:'util'},
+  {t:"'No entra en mi rutina para nada.'",v:'util'},{t:"'No le veo el sentido práctico.'",v:'util'},
+  {t:"'Prefería que me dieran plata.'",v:'util'},{t:"'¿Esto es un chiste? ¿Qué hago con esto?'",v:'util'},
+  {t:"'No lo necesitaba nadie, en serio.'",v:'util'},{t:"'Me lo voy a quedar en un cajón.'",v:'util'},
+  {t:"'Lo hubiera dado cualquiera.'",v:'vinc'},{t:"'No me conoce para nada.'",v:'vinc'},
+  {t:"'Se nota que no pensó en mí.'",v:'vinc'},{t:"'Es un regalo de compromiso, no de corazón.'",v:'vinc'},
+  {t:"'Cero esfuerzo, pura obligación.'",v:'vinc'},{t:"'No hay nada personal acá.'",v:'vinc'},
+  {t:"'Podría ser para cualquier persona.'",v:'vinc'},{t:"'Me da lo mismo quién me lo dio.'",v:'vinc'},
+  {t:"'Sin historia y sin sentido.'",v:'vinc'},{t:"'Se ve que lo compró sin pensar dos segundos.'",v:'vinc'},
+  {t:"'No tiene ningún sentido esto.'",v:'conoc'},{t:"'¿Alguien pensó algo antes de comprarlo?'",v:'conoc'},
+  {t:"'Elegido al azar, sin ningún criterio.'",v:'conoc'},{t:"'No hay ninguna lógica detrás.'",v:'conoc'},
+  {t:"'Le falta un concepto, un por qué.'",v:'conoc'},{t:"'No es coherente con nada de lo que soy.'",v:'conoc'},
+  {t:"'No entiendo la idea.'",v:'conoc'},{t:"'No cierra por ningún lado.'",v:'conoc'},
+  {t:"'Parece que buscó cinco minutos en internet.'",v:'conoc'},{t:"'Sin criterio ninguno.'",v:'conoc'},
+  {t:"'Es lo más genérico que existe.'",v:'expr'},{t:"'Lo tienen absolutamente todos.'",v:'expr'},
+  {t:"'Sin ninguna identidad, sin personalidad.'",v:'expr'},{t:"'Parece de caja de supermercado.'",v:'expr'},
+  {t:"'No refleja nada de quién soy.'",v:'expr'},{t:"'Estéticamente es un desastre.'",v:'expr'},
+  {t:"'No tiene nada especial, cero detalle.'",v:'expr'},{t:"'Es aburrido de mirar.'",v:'expr'},
+  {t:"'No tiene onda, no tiene vida.'",v:'expr'},{t:"'Cualquier cosa hubiera sido más interesante.'",v:'expr'},
+  {t:"'Es demasiado, no sé qué hago con todo esto.'",v:'simpl'},{t:"'Me genera ansiedad solo mirarlo.'",v:'simpl'},
+  {t:"'No tengo lugar para esto en mi vida.'",v:'simpl'},{t:"'Es excesivo para lo que necesito.'",v:'simpl'},
+  {t:"'Me complica más de lo que me ayuda.'",v:'simpl'},{t:"'Hubiera preferido algo más simple.'",v:'simpl'},
+  {t:"'Con menos hubiera sido perfecto.'",v:'simpl'},{t:"'No sé por dónde empezar con esto.'",v:'simpl'},
+  {t:"'Hay demasiados componentes y accesorios.'",v:'simpl'},{t:"'No cabe en ningún lado de mi vida.'",v:'simpl'},
+  {t:"'Es aburrido, no me genera ninguna emoción.'",v:'exp'},{t:"'Me lo esperaba de lejos.'",v:'exp'},
+  {t:"'Sin ninguna sorpresa, predecible total.'",v:'exp'},{t:"'Hubiera preferido hacer algo juntos.'",v:'exp'},
+  {t:"'Es lo de siempre, sin nada nuevo.'",v:'exp'},{t:"'No me mueve nada.'",v:'exp'},
+  {t:"'No tiene ninguna magia.'",v:'exp'},{t:"'Esperaba algo que me sorprendiera.'",v:'exp'},
+  {t:"'Un objeto más que voy a guardar.'",v:'exp'},{t:"'Sin recuerdo, sin historia, sin nada.'",v:'exp'},
+  {t:"'Se nota que es barato.'",v:'rec'},{t:"'No está a la altura de la ocasión.'",v:'rec'},
+  {t:"'Queda mal para lo que es este momento.'",v:'rec'},{t:"'La presentación dice todo — y dice poco.'",v:'rec'},
+  {t:"'No es lo que corresponde.'",v:'rec'},{t:"'Se nota el poco presupuesto.'",v:'rec'},
+  {t:"'No está a mi nivel.'",v:'rec'},{t:"'Hubiera preferido algo de marca.'",v:'rec'},
+  {t:"'Hay cosas que simplemente no se regalan.'",v:'rec'},{t:"'Faltó un poco de criterio de nivel.'",v:'rec'},
+];
+
+// ═══════════════════════════════════════════════════════════════════════
+// PEOPLE DATA
+// ═══════════════════════════════════════════════════════════════════════
+let people = [
+  {id:1,nombre:'Martina',dob:'1992-04-15',genero:'F',vinculo:'amigo',pmin:5000,pmax:20000,
+   profile:{A:{exp:4,vinc:3,util:1},B:{exp:5,vinc:4,expr:1},C:{simpl:1},computed:null}},
+  {id:2,nombre:'Papá',dob:'1960-09-22',genero:'M',vinculo:'familiar',pmin:10000,pmax:40000,
+   profile:{A:{util:5,vinc:2,conoc:1},B:{util:6,vinc:2},C:{},computed:null}},
+  {id:3,nombre:'Sol',dob:'1995-10-08',genero:'F',vinculo:'pareja',pmin:20000,pmax:80000,
+   profile:{A:{expr:5,exp:3,rec:1},B:{expr:4,exp:4,rec:1},C:{simpl:3},computed:null}},
+  {id:4,nombre:'Lucas',dob:'1988-06-30',genero:'M',vinculo:'amigo',pmin:3000,pmax:12000,
+   profile:null}
+];
+
+// ═══════════════════════════════════════════════════════════════════════
+// MOTOR STATE
+// ═══════════════════════════════════════════════════════════════════════
+let mst={}, cpid=null, cmot=null, cu=null, cph='a';
+let calYear=new Date().getFullYear(), calMonth=new Date().getMonth();
+
+function iMST(){
+  mst={A:{},B:{},C:{},ui:{a:{},b:{},c:{}}};
+  VLS.forEach(v=>{mst.A[v]=0;mst.B[v]=0;mst.C[v]=0;mst.ui.a[v]=[];mst.ui.b[v]=[];mst.ui.c[v]=[];});
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// UTILITIES
+// ═══════════════════════════════════════════════════════════════════════
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function sp(gid,el){document.querySelectorAll('#'+gid+' .pill').forEach(p=>{p.classList.remove('sel');p.style.background='';p.style.color='';});el.classList.add('sel');el.style.background='var(--tx)';el.style.color='var(--bg)';}
+function gp(gid){const s=document.querySelector('#'+gid+' .pill.sel');return s?s.dataset.v:'';}
+function apU(u){document.querySelectorAll('.pf').forEach(e=>e.style.background=u.pc);document.querySelectorAll('.narr').forEach(e=>e.style.borderLeftColor=u.bd);}
+function gi(n){return n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);}
+function getAge(dob){if(!dob)return 30;const b=new Date(dob),t=new Date();let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a;}
+function nextBirthday(dob){if(!dob)return null;const b=new Date(dob),t=new Date();t.setHours(0,0,0,0);let n=new Date(t.getFullYear(),b.getMonth(),b.getDate());if(n<t)n.setFullYear(t.getFullYear()+1);return n;}
+function daysUntil(d){const t=new Date();t.setHours(0,0,0,0);return Math.ceil((d-t)/(864e5));}
+function fmtDate(d){return d.getDate()+' '+MNS3[d.getMonth()];}
+function shuffle(a){const r=[...a];for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];}return r;}
+
+// get or compute profile for person
+function getProfile(p) {
+  if(!p.profile) return null;
+  if(!p.profile.computed) {
+    p.profile.computed = computeProfile(p.profile.A||{}, p.profile.B||{}, p.profile.C||{});
+  }
+  return p.profile.computed;
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// HOME & CALENDAR
+// ═══════════════════════════════════════════════════════════════════════
+function renderHome(){
+  const evts=people.map(p=>{const bd=nextBirthday(p.dob);if(!bd)return null;return{p,date:bd,days:daysUntil(bd)};}).filter(Boolean).sort((a,b)=>a.days-b.days).slice(0,4);
+  document.getElementById('home-upcoming').innerHTML=evts.length?evts.map(({p,date,days})=>{
+    const cls=days<=7?'cev-close':days<=30?'cev-soon':'cev-ok';
+    const lbl=days===0?'Hoy!':days+'d';
+    return`<div class="cal-ev" onclick="startFlow(${p.id})"><div class="cal-ev-dot" style="background:${VCL.exp}"></div><div class="cal-ev-inf"><div class="cal-ev-nm">Cumpleaños de ${p.nombre}</div><div class="cal-ev-dt">${fmtDate(date)} · cumple ${getAge(p.dob)+1} años</div></div><span class="cev-days ${cls}">${lbl}</span></div>`;
+  }).join(''):'<div style="font-size:12px;color:var(--tx3);padding:8px 0">Sin cumpleaños próximos</div>';
+  document.getElementById('home-plist').innerHTML=people.map(p=>{
+    const vc=VLC[p.vinculo]||VLC.conocido;
+    const prof=getProfile(p);
+    const profTxt=prof?NMS[prof.sorted[0]]:'sin perfil';
+    return`<div class="pitem" onclick="startFlow(${p.id})"><div class="avt" style="width:36px;height:36px;font-size:13px;background:${vc.bg};color:${vc.tx}">${p.initials||gi(p.nombre)}</div><div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:700;color:var(--tx)">${p.nombre}</div><div style="font-size:12px;color:var(--tx2);margin-top:1px">${getAge(p.dob)} años · ${VLL[p.vinculo]} · ${profTxt}</div></div><span style="font-size:16px;color:var(--tx3)">→</span></div>`;
+  }).join('');
+  document.getElementById('people-list').innerHTML=document.getElementById('home-plist').innerHTML;
+}
+
+function renderCalendar(){
+  const today=new Date();
+  document.getElementById('cal-title').textContent=MNS[calMonth]+' '+calYear;
+  const firstDay=new Date(calYear,calMonth,1).getDay();
+  const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
+  const evMap={};
+  people.forEach(p=>{
+    const b=p.dob?new Date(p.dob):null;
+    if(b&&b.getMonth()===calMonth){const d=b.getDate();if(!evMap[d])evMap[d]=[];evMap[d].push({p,color:VCL.exp});}
+  });
+  let html=DNS.map(d=>`<div class="cal-dlbl">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++)html+='<div class="cal-day"></div>';
+  for(let d=1;d<=daysInMonth;d++){
+    const isTod=today.getFullYear()===calYear&&today.getMonth()===calMonth&&today.getDate()===d;
+    const hev=evMap[d];
+    html+=`<div class="cal-day${isTod?' today':''}${hev?' hev':''}"><span class="cal-num">${d}</span>${hev?`<div class="cal-dot" style="background:${hev[0].color}"></div>`:''}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML=html;
+  const allEv=[];
+  Object.entries(evMap).forEach(([day,evts])=>evts.forEach(ev=>{const date=new Date(calYear,calMonth,parseInt(day));allEv.push({...ev,day:parseInt(day),date,days:daysUntil(date)});}));
+  allEv.sort((a,b)=>a.day-b.day);
+  document.getElementById('cal-events').innerHTML=allEv.length?allEv.map(ev=>{
+    const d=ev.days;const cls=d<=7?'cev-close':d<=30?'cev-soon':'cev-ok';const lbl=d<0?'Pasó':d===0?'Hoy!':d+'d';
+    return`<div class="cal-ev" onclick="startFlow(${ev.p.id})"><div class="cal-ev-dot" style="background:${ev.color}"></div><div class="cal-ev-inf"><div class="cal-ev-nm">Cumpleaños de ${ev.p.nombre}</div><div class="cal-ev-dt">${fmtDate(ev.date)} · cumple ${getAge(ev.p.dob)+(d>=0?1:0)} años</div></div><span class="cev-days ${cls}">${lbl}</span></div>`;
+  }).join(''):'<div style="font-size:13px;color:var(--tx3);padding:12px 0">Sin eventos este mes</div>';
+}
+
+function calNav(dir){calMonth+=dir;if(calMonth>11){calMonth=0;calYear++;}if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+
+// ═══════════════════════════════════════════════════════════════════════
+// ADD PERSON
+// ═══════════════════════════════════════════════════════════════════════
+function chkNP(){
+  const ok=document.getElementById('np-n').value.trim()&&document.getElementById('np-dob').value&&gp('npg-g')&&gp('npg-v')&&document.getElementById('np-pm').value&&document.getElementById('np-px').value;
+  document.getElementById('np-btn').disabled=!ok;
+  document.getElementById('np-hint').textContent=ok?'Todo listo':'Completá todos los campos';
+}
+function saveNP(){
+  const nombre=document.getElementById('np-n').value.trim();
+  people.push({id:Date.now(),nombre,dob:document.getElementById('np-dob').value,genero:gp('npg-g'),vinculo:gp('npg-v'),pmin:Number(document.getElementById('np-pm').value),pmax:Number(document.getElementById('np-px').value),initials:gi(nombre),profile:null});
+  ['np-n','np-dob','np-pm','np-px'].forEach(id=>document.getElementById(id).value='');
+  document.querySelectorAll('#s-add-person .pill').forEach(p=>{p.classList.remove('sel');p.style.background='';p.style.color='';});
+  renderHome();show('s-home');
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// FLOW
+// ═══════════════════════════════════════════════════════════════════════
+function startFlow(pid){
+  cpid=pid;const p=people.find(x=>x.id===pid);if(!p)return;
+  document.getElementById('a2-title').textContent='¿Cuál es la ocasión para '+p.nombre+'?';
+  const ocs=OCS[p.vinculo]||OCS.conocido;
+  document.getElementById('a2-cards').innerHTML=ocs.map(o=>`<div class="mcard" onclick="selMot('${o.t}','${o.u}',this)"><div class="mc1">${o.t}</div><div class="mc2">${o.s}</div></div>`).join('');
+  document.getElementById('a2-btn').disabled=true;show('s-a2');
+}
+
+function selMot(mot,uk,el){document.querySelectorAll('.mcard').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');cmot=mot;cu=UNV[uk]||UNV.work;document.getElementById('a2-btn').disabled=false;}
+
+function goA3(){
+  const p=people.find(x=>x.id===cpid);const u=cu;
+  document.getElementById('a3-tag').textContent=u.lb.toUpperCase();
+  const spl=document.getElementById('uspl');spl.style.background=u.bg;spl.style.borderColor=u.bd;
+  ['utg','unm','uq'].forEach(id=>document.getElementById(id).style.color=u.tx);
+  document.getElementById('utg').textContent=u.lb.toUpperCase();
+  document.getElementById('unm').textContent=p.nombre+' — '+cmot;
+  document.getElementById('uq').textContent=u.q;
+  document.getElementById('a3-pf').style.background=u.pc;
+  document.getElementById('a3-cta').style.background=u.pb;
+  const vc=VLC[p.vinculo]||VLC.conocido;
+  const age=getAge(p.dob);
+  document.getElementById('a3-fln').innerHTML=`Persona: <strong>${p.nombre}</strong>, ${age} años<br>Vínculo: ${VLL[p.vinculo]}<br>Ocasión: ${cmot}<br>Presupuesto: $${Number(p.pmin).toLocaleString()} — $${Number(p.pmax).toLocaleString()} ARS`;
+  const prof=getProfile(p);
+  if(prof){
+    document.getElementById('a3-ps').innerHTML=`<span class="pbdg" style="background:${vc.bg};color:${vc.tx};margin-top:6px">Perfil guardado: ${NMS[prof.sorted[0]]} (${Math.round(prof.P[prof.sorted[0]]*100)}%)</span>`;
+    document.getElementById('a3-exp').textContent='Perfil guardado. Podés ir directo a los regalos o rehacer el motor de valores.';
+    document.getElementById('a3-cta').textContent='Rehacer motor';
+    document.getElementById('a3-skip').style.display='block';
+  } else {
+    document.getElementById('a3-ps').innerHTML='';
+    document.getElementById('a3-exp').textContent='Frases mezcladas al azar — tocá las que reconocés. El sistema aplica wA=0.35, wB=0.45 y veto exponencial. Máx 10 por fase.';
+    document.getElementById('a3-cta').textContent='Empezar investigación';
+    document.getElementById('a3-skip').style.display='none';
+  }
+  apU(u);show('s-a3');
+}
+
+function skipToGifts(){
+  const p=people.find(x=>x.id===cpid);if(!p)return;
+  const prof=getProfile(p);if(!prof)return;
+  renderProfileScreen(prof);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// MOTOR B
+// ═══════════════════════════════════════════════════════════════════════
+let phPool={a:{},b:{},c:{}};
+
+function startB(){
+  cph='a';iMST();
+  VLS.forEach(v=>{
+    phPool.a[v]=shuffle(PH_A.filter(p=>p.v===v).map(p=>p.t));
+    phPool.b[v]=shuffle(PH_B.filter(p=>p.v===v).map(p=>p.t));
+    phPool.c[v]=shuffle(PH_C.filter(p=>p.v===v).map(p=>p.t));
+  });
+  ['a','b','c'].forEach(ph=>{const b=document.getElementById('tbdg-'+ph);b.textContent='0';b.style.background='';b.style.color='';document.getElementById('ptb-'+ph).classList.remove('done','active');});
+  document.getElementById('ptb-a').classList.add('active');
+  swP('a');show('s-b');
+}
+
+function swP(ph){
+  cph=ph;
+  ['a','b','c'].forEach(p=>document.getElementById('ptb-'+p).classList.toggle('active',p===ph));
+  document.getElementById('b-narr').textContent={a:cu.pA,b:cu.pB,c:cu.pC}[ph];
+  buildClues(ph);updCB(ph);chkB();
+}
+
+function updCB(ph){
+  const n={a:mst.A,b:mst.B,c:mst.C}[ph];
+  const total=VLS.reduce((s,v)=>s+(n[v]||0),0);
+  const isC=ph==='c';
+  document.getElementById('b-clbl').textContent=isC?`Veto (Cᵢ) — ${total}/10`:`Fase ${ph.toUpperCase()} — ${total}/10`;
+  const dc=isC?'#c83030':cu.bd;
+  let h='';for(let i=0;i<10;i++)h+=`<div class="cdot${i<total?' filled':''}" style="${i<total?'background:'+dc:''}"></div>`;
+  document.getElementById('b-dots').innerHTML=h;
+}
+
+function nxt(ph,val){
+  const pool=phPool[ph][val];const used=mst.ui[ph][val];
+  const avail=pool.filter((_,i)=>!used.includes(i));if(!avail.length)return null;
+  const idx=pool.findIndex((_,i)=>!used.includes(i));mst.ui[ph][val].push(idx);
+  return{text:pool[idx],val};
+}
+
+function buildClues(ph){
+  const c=document.getElementById('b-clues');c.innerHTML='';
+  const st=document.createElement('div');st.className='cst';
+  const shuffledVals=shuffle([...VLS]);
+  shuffledVals.forEach(val=>{const p=nxt(ph,val);if(p)st.appendChild(mkC(p,ph));});
+  c.appendChild(st);
+}
+
+function mkC(p,ph){
+  const isC=ph==='c';const el=document.createElement('div');el.className='cc'+(isC?' veto':'');
+  const is=isC?'':`border-color:${VCL[p.val]}44;color:${VCL[p.val]}`;
+  el.innerHTML=`<div class="cic" style="${is}">${isC?'!':ICO[p.val]}</div><div class="ctx">${p.text}</div>`;
+  el.onclick=()=>pkC(el,p,ph);return el;
+}
+
+function pkC(el,p,ph){
+  const counts={a:mst.A,b:mst.B,c:mst.C}[ph];
+  const total=VLS.reduce((s,v)=>s+(counts[v]||0),0);
+  if(total>=10)return;
+  counts[p.val]=(counts[p.val]||0)+1;
+  // recompute veto in real time for visual feedback
+  const vetoFactor=Math.exp(-LAMBDA*(mst.C[p.val]||0));
+  const b=document.getElementById('tbdg-'+ph);b.textContent=VLS.reduce((s,v)=>s+(counts[v]||0),0);
+  if(ph==='c'){b.style.background='#c83030';b.style.color='#fff';}
+  else{b.style.background=cu.pb;b.style.color='#fff';}
+  document.getElementById('ptb-'+ph).classList.add('done');
+  el.classList.add('lv');
+  setTimeout(()=>{
+    const nx=nxt(ph,p.val);
+    if(nx){const ne=mkC(nx,ph);ne.classList.add('en');el.replaceWith(ne);}
+    else el.remove();
+    updCB(ph);chkB();
+  },180);
+}
+
+function chkB(){
+  const hasA=VLS.some(v=>mst.A[v]>0);const hasB=VLS.some(v=>mst.B[v]>0);
+  const ok=hasA&&hasB;
+  document.getElementById('b-btn').disabled=!ok;
+  document.getElementById('b-hint').textContent=ok?'Todo listo — revelá el perfil':'Al menos 1 en A y 1 en B';
+  if(ok)document.getElementById('b-btn').style.borderColor=cu.bd;
+}
+
+function goProf(){
+  // Apply mathematical model
+  const prof=computeProfile(mst.A, mst.B, mst.C);
+  // Save to person
+  const p=people.find(x=>x.id===cpid);
+  if(p){
+    p.profile={A:{...mst.A},B:{...mst.B},C:{...mst.C},computed:prof};
+    renderHome();
+  }
+  renderProfileScreen(prof);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// PROFILE SCREEN — shows vector P, D, COH
+// ═══════════════════════════════════════════════════════════════════════
+
+// ═══════════════════════════════════════════════════════════════════════
+// ARCHETYPES — 21 combinations of (dominant × secondary) values
+// Each describes a genuinely distinct personality type
+// Key: "v1+v2" where v1 = dominant, v2 = secondary
+// ═══════════════════════════════════════════════════════════════════════
+
+const ARCHETYPES = {
+  'util+vinc': {
+    name: 'El Constructor de Vínculos',
+    desc: 'Construye relaciones a través de la acción concreta. Para él/ella, amar es resolver: anticipa lo que el otro necesita antes de que lo pida, llega con soluciones en vez de flores. No es frío — es que su lenguaje de afecto es el hacer. Entiende el mundo como una red de personas a las que hay que cuidar, y cuidar significa funcionar. Regalarle algo inútil no solo no sirve — es casi una ofensa.'
+  },
+  'util+conoc': {
+    name: 'El Ingeniero Curioso',
+    desc: 'Necesita entender cómo funciona todo — y luego mejorar cada parte. Pregunta el por qué antes de ejecutar, lee el manual antes de usarlo, y cuando algo no funciona bien, no descansa hasta optimizarlo. Tiene una colección de herramientas y apps que la mayoría nunca escuchó nombrar. Su mayor placer intelectual es encontrar el sistema más eficiente para cualquier problema. La ineficiencia le duele físicamente.'
+  },
+  'util+expr': {
+    name: 'El Diseñador Pragmático',
+    desc: 'Vive en la intersección perfecta entre lo que funciona y lo que se ve bien. No acepta que algo tenga que ser feo para ser útil — ni que algo bello tenga que ser inútil. Elige cada objeto con criterio doble: tiene que hacer bien su trabajo y tiene que comunicar algo sobre quién lo usa. Cuando diseña algo, piensa en la función primero y en la forma después, pero ninguna puede fallar.'
+  },
+  'util+simpl': {
+    name: 'El Minimalista Eficiente',
+    desc: 'No necesita más. Lo que tiene lo usa todo, lo que no usa lo regala. Su casa podría fotografiarse sin preparación. Compra una vez, compra bien, y no vuelve a pensar en ese objeto. Tiene un sistema para casi todo — no porque sea rígido, sino porque los sistemas liberan la mente para cosas más importantes. El desorden no es solo estético: para él/ella es ruido que consume energía mental.'
+  },
+  'util+exp': {
+    name: 'El Explorador Pragmático',
+    desc: 'Quiere vivir experiencias — pero con logística perfecta. Planea viajes con meses de anticipación, investiga cada detalle, optimiza cada hora. No es que le falte espontaneidad: es que el placer para él/ella está en que todo funcione a la perfección. Cuando algo sale mal en un plan, no puede disfrutar del momento. Cuando todo sale bien, vive con una intensidad que pocos entienden desde afuera.'
+  },
+  'util+rec': {
+    name: 'El Profesional Ambicioso',
+    desc: 'Trabaja con herramientas de primer nivel porque cree que la calidad del instrumento se transfiere al resultado. No compra por marca — compra por rendimiento, y resulta que las mejores marcas suelen rendir mejor. Su imagen proyecta exactamente lo que quiere proyectar: competencia y nivel. Cada objeto que lleva consigo es una declaración de intenciones.'
+  },
+  'vinc+util': {
+    name: 'El Cuidador Concreto',
+    desc: 'Ama a través del hacer. Aparece cuando algo se rompe, cocina cuando alguien está triste, resuelve cuando otros no saben cómo. No es muy de palabras — pero su presencia constante es la forma más real de afecto. Recuerda qué necesita cada persona de su entorno mucho antes de que ellos mismos lo sepan. Para él/ella, una relación es una serie de momentos en los que estuviste cuando importaba.'
+  },
+  'vinc+conoc': {
+    name: 'El Intelectual Empático',
+    desc: 'Debate ideas con pasión, pero nunca pierde de vista a la persona del otro lado. Le importan las teorías tanto como las historias detrás de cada persona. Tiene la capacidad poco común de discutir con alguien y seguir sintiéndose cerca de esa persona al terminar. Recuerda cumpleaños, contextos familiares, traumas viejos y logros recientes de todos sus cercanos. Su inteligencia siempre está al servicio de entender mejor a las personas.'
+  },
+  'vinc+expr': {
+    name: 'El Artista del Vínculo',
+    desc: 'Tiene una sensibilidad estética poco común para capturar los momentos que importan. Saca fotos en las reuniones, guarda objetos con historia, tiene cajas llenas de cosas que para otros serían basura y para él/ella son reliquias. Cada recuerdo tiene forma: una canción, un objeto, una foto en la que todos salen mal pero que no tira nunca. Su forma de amar es archivar lo que vivieron juntos.'
+  },
+  'vinc+simpl': {
+    name: 'El Compañero Esencial',
+    desc: 'No necesita grandes gestos para demostrar lo que siente — prefiere la presencia consistente a los fuegos artificiales ocasionales. Una llamada a tiempo, acordarse de algo que mencionó de paso hace un mes, estar sin necesidad de ser el centro: ese es su idioma afectivo. Tiene pocos vínculos pero muy profundos. No le gustan los grupos grandes ni los compromisos sociales vacíos. Prefiere una conversación de dos horas a diez conversaciones de quince minutos.'
+  },
+  'vinc+exp': {
+    name: 'El Coleccionista de Momentos',
+    desc: 'No acumula cosas — acumula experiencias, y solo las que vivió con alguien que importa. Un viaje solo no le dice nada; el mismo viaje con la persona correcta se convierte en un recuerdo que saca en cualquier contexto diez años después. Su forma de mostrar afecto es proponer planes: "hagamos esto juntos" es su "te quiero". La soledad no le molesta, pero prefiere compartir todo lo que vale la pena.'
+  },
+  'vinc+rec': {
+    name: 'El Anfitrión Distinguido',
+    desc: 'Cuida a los demás con estilo. La mesa siempre está bien puesta, el vino está elegido, el ambiente es impecable — no para impresionar, sino porque así es como demuestra que la visita importa. Hay una estética del cuidado en cada detalle de su hospitalidad. Que todo se vea bien es parte de hacer sentir bien al otro. Para él/ella, recibir a alguien mal vestido es casi una falta de respeto.'
+  },
+  'conoc+util': {
+    name: 'El Pensador Práctico',
+    desc: 'No especula — investiga, concluye y actúa. Tiene una capacidad poco común para convertir el conocimiento abstracto en decisiones concretas. Lee sobre un tema, entiende los principios, y los aplica con una pragmaticidad que sorprende. No colecciona libros para verse inteligente: los lee para resolver algo. La teoría sin aplicación le parece tiempo perdido. La acción sin fundamento, aún peor.'
+  },
+  'conoc+expr': {
+    name: 'El Creador Conceptual',
+    desc: 'Sus ideas tienen forma. Cuando piensa en algo, ya lo está visualizando: la composición, los colores, la estructura. Habla de libros y de tipografía en la misma oración. Diseña cosas que también tienen profundidad conceptual, y crea conceptos que inevitablemente terminan en algo visual. Su trabajo tiene siempre dos capas: la del qué y la del cómo se ve. Que haya solo una de las dos le parece insuficiente.'
+  },
+  'conoc+simpl': {
+    name: 'El Filósofo Austero',
+    desc: 'Vive de ideas y tiene pocas cosas. No es ascetismo — es que los objetos le parecen una distracción del pensamiento. Prefiere una conversación a una cena, un libro a un gadget, silencio a ruido de fondo. Hay algo casi monacal en cómo organiza su vida: eliminar lo innecesario para que lo importante ocupe todo el espacio. Tiene opiniones profundas sobre casi todo y el criterio de no compartirlas en cualquier contexto.'
+  },
+  'conoc+exp': {
+    name: 'El Explorador Mental',
+    desc: 'Aprende haciendo y hace para aprender. Viaja para entender culturas, prueba cosas nuevas para tener perspectiva propia, estudia temas que nadie de su entorno entiende solo porque le generaron curiosidad un martes a las once de la noche. Cada experiencia es también una investigación. No puede vivir un momento sin estar procesando lo que le enseña. La monotonía es su peor enemiga: necesita input nuevo para pensar.'
+  },
+  'conoc+rec': {
+    name: 'El Experto Distinguido',
+    desc: 'Sabe mucho y que se note que sabe. No por ego barato — sino porque ha trabajado duro para ser bueno en lo que hace y considera legítimo que eso tenga reconocimiento. Las marcas que elige son consistentes con su nivel de expertise. La imagen que proyecta es la de alguien que sabe. Cuando habla, la gente escucha — y eso no es accidental. Es el resultado de años de construir autoridad consciente.'
+  },
+  'expr+simpl': {
+    name: 'El Esteta Contenido',
+    desc: 'Muy pocos objetos, pero todos perfectos. No acumula — edita. Cada cosa que tiene fue elegida con criterio y tiene un lugar específico. Su casa parece una instalación de arte. No puede soportar lo ordinario pero tampoco el exceso: la elegancia para él/ella está en la precisión, no en la abundancia. Hay un rigor casi silencioso en cómo construye su entorno visual. Nada está ahí por casualidad.'
+  },
+  'expr+exp': {
+    name: 'El Artista Vivencial',
+    desc: 'Vive para crear y crear es siempre una experiencia. No puede separar lo que hace de lo que vive: todo viaje termina en una obra, toda emoción termina en algo concreto. Tiene una sensibilidad estética tan desarrollada que percibe el mundo de forma diferente a la mayoría — los colores son más intensos, los sonidos más presentes, los momentos más cargados de significado. Necesita espacio creativo tanto como aire.'
+  },
+  'expr+rec': {
+    name: 'El Creativo de Marca',
+    desc: 'Tiene gusto propio y estándares de calidad muy precisos. Las marcas que elige no son solo marcas — son curadoras de una estética que comparte. No es materialista en el sentido vulgar: es que para él/ella los objetos comunican algo y ese algo tiene que ser coherente con quién es. Cuando algo está bien diseñado y viene de donde tiene que venir, siente una satisfacción real. Lo genérico no es una opción.'
+  },
+  'simpl+exp': {
+    name: 'El Nómada Esencial',
+    desc: 'Vive con poco y va a todos lados. No acumula porque acumular es ancla, y él/ella quiere estar siempre listo para partir. No necesita muchas cosas para ser feliz: una mochila, la persona correcta y un destino nuevo es todo. Hay algo profundamente libre en cómo se relaciona con los objetos — los usa y los suelta. Lo que atesora son historias, no propiedades. La casa no está en un lugar específico: está en donde está en este momento.'
+  },
+  'simpl+rec': {
+    name: 'El Curado Premium',
+    desc: 'Poco y bueno — esa es su filosofía de vida. No tiene muchas cosas, pero las que tiene son de primer nivel. La calidad por encima de la cantidad, siempre. Cuando elige algo, lo elige para quedárselo mucho tiempo, lo que justifica pagar bien. Hay un pragmatismo sofisticado en su relación con los objetos: nada por nada, todo por algo que valga la pena. El lujo para él/ella no es abundancia — es precisión.'
+  },
+  'exp+rec': {
+    name: 'El Viajero de Élite',
+    desc: 'Vive experiencias de alto nivel con una conciencia muy precisa de que el contexto importa. No es cualquier viaje — es el lugar correcto. No es cualquier restaurante — es ese en particular. Hay un placer genuino en que las cosas estén a la altura de la ocasión, y la ocasión siempre tiene que tener un nivel. Cuando vive algo, lo vive con todos los detalles bien. El recuerdo que guarda no es del lugar sino del nivel de la experiencia.'
+  },
+  // Fallback for single dominant (D > 0.30, no clear secondary)
+  'solo+util': {name:'La Mente Práctica', desc:'Funcional antes que todo. Mide el mundo por lo que resuelve, no por lo que promete. Tiene una relación profundamente honesta con los objetos: si no sirven, no están. Hay una claridad admirable en cómo decide qué entra en su vida y qué no. No le interesa convencer a nadie de que tiene razón — le interesa que las cosas funcionen.'},
+  'solo+vinc': {name:'El Alma de Vínculo', desc:'Las personas son todo. No hay objeto, logro ni experiencia que valga más que la calidad de las relaciones que lo rodean. Tiene una memoria emocional extraordinaria — recuerda cómo se sentía cada persona en cada momento importante. Su presencia en la vida de otros es uno de esos regalos que no se ven pero se sienten siempre.'},
+  'solo+conoc': {name:'La Mente Inquieta', desc:'Aprende constantemente, sobre todo y sin razón práctica aparente. La curiosidad es su motor más honesto. No puede escuchar algo sin querer entenderlo a fondo, no puede leer algo sin conectarlo con todo lo que ya sabe. Hay un placer casi físico en el momento en que algo que no entendía de repente tiene sentido completo.'},
+  'solo+expr': {name:'El Ser Estético', desc:'Ve el mundo en términos de forma, composición y belleza. No es vanidad — es percepción. Donde otros ven un objeto, él/ella ve una decisión de diseño. Donde otros escuchan música, él/ella escucha estructura. Esta sensibilidad hace que su presencia eleve estéticamente cualquier espacio o proyecto que toca.'},
+  'solo+simpl': {name:'El Esencialista', desc:'Llegó a la conclusión de que menos es más — y lo vive con una convicción que pocos entienden. No es que no pueda tener cosas: es que eligió no necesitarlas. Hay una paz profunda en cómo se relaciona con el mundo material. Lo que no suma, no está. Lo que está, tiene un propósito claro.'},
+  'solo+exp': {name:'El Vividor', desc:'Colecciona momentos con la misma dedicación con que otros coleccionan objetos. Prefiere el recuerdo al souvenir, la experiencia a la foto, el proceso al resultado. Tiene historias para contar sobre casi todo porque vivió casi todo con atención plena. La monotonía es su mayor temor: necesita que algo nuevo pase, siempre.'},
+  'solo+rec': {name:'El Ser de Imagen', desc:'La imagen es comunicación, y la cuida como tal. No hay nada superficial en cómo construye su presencia — hay una estrategia. Cada elemento de cómo se presenta al mundo fue elegido con intención. No busca impresionar por impresionar: busca ser percibido exactamente como quiere ser percibido. Hay una precisión en eso que la mayoría nunca logra.'},
+};
+
+function getArchetype(sorted, P, D) {
+  const v1 = sorted[0];
+  const v2 = sorted[1];
+  // If very strong dominant (D > 0.28), use solo archetype
+  if (D > 0.28 || !v2) {
+    const key = 'solo+' + v1;
+    return ARCHETYPES[key] || ARCHETYPES['solo+util'];
+  }
+  // Otherwise use combination
+  const key = v1 + '+' + v2;
+  return ARCHETYPES[key] || ARCHETYPES['solo+' + v1] || ARCHETYPES['solo+util'];
+}
+
+function renderProfileScreen(prof){
+  const {P, VETO, sorted, D, COH} = prof;
+  const dominant = sorted[0];
+  const secondary = sorted[1] || null;
+  const u = cu || UNV.work;
+  const p = people.find(x=>x.id===cpid);
+  const archetype = getArchetype(sorted, P, D);
+
+  // ── Card header ──────────────────────────────────────────────────────
+  const header = document.getElementById('prof-card-header');
+  header.style.background = u.bg;
+  header.style.color = u.tx;
+  header.style.borderBottom = '0.5px solid ' + u.bd + '44';
+
+  document.getElementById('prof-universe-lbl').textContent = u.lb.toUpperCase();
+  document.getElementById('prof-universe-lbl').style.color = u.tx;
+
+  // Person name
+  const nameEl = document.getElementById('prof-person-name');
+  nameEl.textContent = p ? p.nombre : '';
+  nameEl.style.color = u.tx;
+
+  // Archetype name
+  const archEl = document.getElementById('prof-archetype-name');
+  archEl.textContent = archetype.name;
+  archEl.style.color = u.tx;
+
+  // ── Card body ────────────────────────────────────────────────────────
+  const body = document.getElementById('prof-card-body');
+  body.style.background = 'rgba(0,0,0,0.22)';
+
+  // Description
+  const descEl = document.getElementById('prof-archetype-desc');
+  descEl.textContent = archetype.desc;
+  descEl.style.color = u.tx;
+
+  // Vector P pills — show top 5, sized by percentage
+  const pills = document.getElementById('prof-vector-pills');
+  const topVals = sorted.slice(0,5);
+  pills.innerHTML = topVals.map(v => {
+    const pct = Math.round(P[v]*100);
+    const vetoMark = VETO[v] < 0.50 ? ' ⚠' : '';
+    const opacity = VETO[v] < 0.50 ? '0.5' : '1';
+    const bg = VCL[v] + '33'; // transparent color
+    const border = VCL[v] + '88';
+    return `<div style="padding:5px 11px;border-radius:20px;background:${bg};border:0.5px solid ${border};opacity:${opacity};display:inline-flex;align-items:center;gap:5px">
+      <span style="font-size:11px;font-weight:700;color:${u.tx}">${ICO[v]}</span>
+      <span style="font-size:12px;font-weight:600;color:${u.tx}">${NMS[v]}</span>
+      <span style="font-size:12px;font-weight:700;color:${u.tx}">${pct}%${vetoMark}</span>
+    </div>`;
+  }).join('');
+
+  // Veto chip
+  const vetoedVals = VLS.filter(v => VETO[v] < 0.50).sort((a,b) => VETO[a]-VETO[b]);
+  const vetoChip = document.getElementById('prof-veto-chip');
+  if(vetoedVals.length) {
+    vetoChip.style.display = 'inline-block';
+    vetoChip.textContent = '⚠ Veto activo en ' + NMS[vetoedVals[0]];
+    vetoChip.style.color = u.tx;
+  } else {
+    vetoChip.style.display = 'none';
+  }
+
+  // D and COH chips
+  const dInfo = dominanceLabel(D);
+  const cohVal = isNaN(COH) ? 0 : COH;
+  const cohInfo = cohLabel(cohVal);
+  const dChip = document.getElementById('prof-d-chip');
+  const cohChip = document.getElementById('prof-coh-chip');
+  dChip.textContent = 'D=' + D.toFixed(2) + ' · ' + dInfo.lbl;
+  dChip.style.color = u.tx;
+  cohChip.textContent = 'COH=' + cohVal.toFixed(2);
+  cohChip.style.color = u.tx;
+
+  // ── Veto detail (collapsed) ──────────────────────────────────────────
+  document.getElementById('prof-vt').textContent = vetoedVals.length
+    ? vetoedVals.map(v => NMS[v] + ': ' + VTD[v]).join(' / ')
+    : 'Sin vetos detectados en este perfil.';
+
+  // ── Gift CTA ─────────────────────────────────────────────────────────
+  document.getElementById('prof-cta').style.background = u.pb;
+
+  show('s-profile');
+}
+
+function toggleVeto(){
+  const el=document.getElementById('prof-veto-detail');
+  const btn=document.getElementById('prof-veto-toggle');
+  const open=el.style.display==='block';
+  el.style.display=open?'none':'block';
+  btn.textContent=open?'Ver zona vetada':'Ocultar zona vetada';
+}
+
+function shareProfile(){
+  const p=people.find(x=>x.id===cpid);
+  const prof=getProfile(p);
+  if(!p||!prof)return;
+  const arch=getArchetype(prof.sorted,prof.P,prof.D);
+  const dominant=prof.sorted[0];
+  const secondary=prof.sorted[1];
+  const top3=prof.sorted.slice(0,3).map(v=>NMS[v]+' '+Math.round(prof.P[v]*100)+'%').join(' · ');
+  const text=`${p.nombre} — ${arch.name}\n\n"${arch.desc.slice(0,120)}..."\n\nVector: ${top3}\n\n#GiftWise #Personalidad #${arch.name.replace(/\s+/g,'')}`;
+  if(navigator.share){
+    navigator.share({title:'GiftWise — '+arch.name,text}).catch(()=>{});
+  } else if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(()=>alert('Perfil copiado al portapapeles ✓')).catch(()=>{});
+  } else {
+    alert(text);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// GIFT GENERATION
+// ═══════════════════════════════════════════════════════════════════════
+let shownGiftIds = [];
+let currentIteration = 0;
+
+function genGifts(reroll=false){
+  if(!reroll){ shownGiftIds=[]; currentIteration=0; }
+  else { currentIteration++; }
+
+  show('s-gifts');
+  document.getElementById('g-load').style.display='block';
+  document.getElementById('g-content').style.display='none';
+
+  const p=people.find(x=>x.id===cpid);
+  const prof=getProfile(p);
+  if(!prof){console.error('no profile');return;}
+
+  const u=cu||UNV.work;
+  const pmin=Number(p.pmin||0),pmax=Number(p.pmax||50000);
+  const vc=VLC[p.vinculo]||VLC.conocido;
+  const dominant=prof.sorted[0];
+
+  // On reroll: show 6 gifts excluding already shown
+  const count = reroll ? 6 : 3;
+  const gifts = selectGifts(p, cmot||'cumpleaños', prof, count, reroll ? shownGiftIds : []);
+
+  // Track shown ids
+  gifts.forEach(g => { if(!shownGiftIds.includes(g.id)) shownGiftIds.push(g.id); });
+
+  document.getElementById('g-ptag').innerHTML=`<div class="ptag" style="background:${vc.bg};color:${vc.tx}">Perfil: ${NMS[dominant]} ${Math.round(prof.P[dominant]*100)}% · D=${prof.D.toFixed(2)} · ${p.nombre}${reroll?' · Nueva iteración':''}</div>`;
+  const vetoedVals=VLS.filter(v=>prof.VETO[v]<0.50).sort((a,b)=>prof.VETO[a]-prof.VETO[b]);
+  document.getElementById('g-veto').textContent=vetoedVals.length?'Evitá '+VTD[vetoedVals[0]]:'Sin vetos detectados.';
+
+  const grid=document.getElementById('g-grid');grid.innerHTML='';
+
+  gifts.forEach((g,i)=>{
+    const links=buildLinks(g,pmin,pmax);
+    const card=document.createElement('div');card.className='gcard';
+    card.innerHTML=`
+      <div class="gimg" id="gimg${i}">
+        <div class="gskel" id="gsk${i}"><div class="gsk-ring"></div><div class="gsk-txt">Generando imagen...</div></div>
+        <img id="gi${i}" alt="${g.n}" onload="imgOk(${i})" onerror="imgErr(${i})">
+      </div>
+      <div class="gbody">
+        <div class="grk">${g.rank.toUpperCase()}</div>
+        <div class="gnm">${g.n}</div>
+        <div class="gwhy">${g.w}</div>
+        <div class="gmatch">${g.rankWhy}</div>
+        <div class="gprc">💰 $${pmin.toLocaleString()} – $${pmax.toLocaleString()} ARS</div>
+        <div class="glinks">${links.map(l=>`<a class="glink ${l.cls}" href="${l.url}" target="_blank" rel="noopener"><span class="glink-lbl">${l.icon} ${l.label}</span><span class="glink-arr">→</span></a>`).join('')}</div>
+      </div>`;
+    grid.appendChild(card);
+    setTimeout(()=>{
+      const prompt=encodeURIComponent(`${g.img}, studio product photography, professional lighting, clean white background, no text, no people, commercial photo, high quality`);
+      const seed=Date.now()+i*1337+Math.floor(Math.random()*999)+(currentIteration*10000);
+      document.getElementById('gi'+i).src=`https://image.pollinations.ai/prompt/${prompt}?width=600&height=450&nologo=true&seed=${seed}`;
+    }, 200+i*600);
+  });
+
+  setTimeout(()=>{
+    document.getElementById('g-load').style.display='none';
+    document.getElementById('g-content').style.display='block';
+    // Update the no-me-convence button
+    const noBtn=document.getElementById('no-me-convence');
+    if(noBtn){
+      noBtn.textContent = reroll
+        ? `No me convence ninguno (${GIFT_DB.length - shownGiftIds.length} regalos restantes)`
+        : 'No me convence ninguno — ver 6 nuevos';
+      noBtn.disabled = shownGiftIds.length >= GIFT_DB.length - 2;
+    }
+  }, 1600);
+}
+
+function imgOk(i){
+  const sk=document.getElementById('gsk'+i);const img=document.getElementById('gi'+i);
+  if(sk)sk.style.opacity='0';setTimeout(()=>{if(sk)sk.style.display='none';},400);
+  img.classList.add('ok');
+}
+function imgErr(i){
+  const sk=document.getElementById('gsk'+i);
+  if(sk)sk.innerHTML=`<div style="font-size:44px;margin-bottom:6px">${['🎁','✨','🛍️'][i]}</div><div style="font-size:11px;color:var(--tx3);padding:0 16px;text-align:center">Imagen no disponible</div>`;
+}
+
+function restart(){cpid=null;cmot=null;cu=null;iMST();renderHome();show('s-home');}
+
+// ═══════════════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════════════
+function tick(){const n=new Date();document.getElementById('stime').textContent=n.getHours()+':'+(n.getMinutes()<10?'0':'')+n.getMinutes();}
+setInterval(tick,1000);tick();
+
+// Pre-compute profiles for seeded people
+people.forEach(p=>{if(p.profile&&!p.profile.computed)p.profile.computed=computeProfile(p.profile.A||{},p.profile.B||{},p.profile.C||{});});
+
+renderHome();
+renderCalendar();
+</script>
+</body>
+</html>
